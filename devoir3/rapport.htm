@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rapport – IFT 3911 – Devoir maison 3</title>
+<style>
+  body { margin: 0; background: #f3f5f8; color: #18212d; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.55; }
+  .page { max-width: 960px; margin: 24px auto; padding: 30px 38px 44px; background: white; border: 1px solid #dfe5ec; }
+  h1 { font-size: 28px; margin-bottom: 4px; }
+  h2 { margin-top: 36px; color: #c72f2f; font-size: 20px; border-bottom: 1px solid #dfe5ec; padding-bottom: 5px; }
+  h3 { margin-top: 22px; font-size: 16px; }
+  .subtitle { color: #465569; margin-bottom: 18px; }
+  img.diagram { display: block; max-width: 100%; height: auto; border: 1px solid #c9d2dc; margin: 10px auto; }
+  figure { margin: 12px 0 20px; }
+  figcaption { font-size: 13px; color: #647083; margin: 4px 0; }
+  .todo { border-left: 3px solid #a7b2c1; background: #f8fafc; padding: 10px 14px; margin: 10px 0 14px; color: #4f5e71; }
+  pre { background: #f8fafc; border: 1px solid #dfe5ec; padding: 11px 13px; overflow-x: auto; font-family: Consolas, monospace; font-size: 13px; }
+  code { font-family: Consolas, monospace; font-size: 13px; }
+  @media print { body { background: white; } .page { border: 0; margin: 0; max-width: none; } img, pre { page-break-inside: avoid; } }
+</style>
+</head>
+
+<body>
+<div class="page">
+
+<h1>Rapport</h1>
+<p class="subtitle">IFT 3911 – Devoir maison 3 – Patrons de conception</p>
+
+<ul>
+  <li><strong>Toky Erick Rabenantoandro</strong> – matricule 6409 – toky.erick.rabenantoandro@umontreal.ca – temps consacré : 24 h</li>
+  <li><strong>Gabriel Barroso Magno Viana</strong> – matricule 3304 – gabriel.barroso.magno.viana@umontreal.ca – temps consacré : __ h</li>
+  <li><strong>Jad Idrissi</strong> – matricule 8693 – jad.idrissi@umontreal.ca – temps consacré : __ h</li>
+</ul>
+
+<p><strong>Dépôt GitHub :</strong>
+<a href="https://github.com/Toky5/IFT3911-dev1">https://github.com/Toky5/IFT3911-dev1</a></p>
+
+
+<h2>Fichiers remis</h2>
+
+<pre>
+rapport.htm
+
+Design/
+    projet.vpp                 projet Visual Paradigm commun (tous les diagrammes)
+    images/                    exports des diagrammes (un fichier par diagramme)
+
+Code/
+    src/                       code Java généré par Visual Paradigm, puis complété
+    readme.txt                 compilation et exécution
+</pre>
+
+
+<h2>Hypothèses générales</h2>
+
+<p>Les hypothèses des devoirs 1 et 2 restent valides (allers simples, une réservation porte sur une unité d'un seul voyage, paiement par un service bancaire externe).</p>
+
+<h3>Observateur et Commande (Toky)</h3>
+<ul>
+  <li>Le sujet observé est <code>ModeleSysteme</code>, qui regroupe les voyages, les terminaux, les compagnies et le registre des réservations. Les observateurs sont <code>InterfaceAdmin</code> et <code>InterfaceClient</code>.</li>
+  <li>Seuls les changements d'état du modèle sont notifiés : ajout ou retrait d'un voyage, modification d'un prix, réservation.</li>
+  <li>Seules les opérations de l'administrateur sont des commandes annulables : ajouter un voyage, retirer un voyage, modifier un prix. Une réservation de client n'est pas annulable par ce mécanisme.</li>
+  <li>L'historique des commandes n'est pas borné et n'est pas conservé entre deux exécutions du programme.</li>
+</ul>
+
+<h3>Fabrique, Singleton, Stratégie (membre 1)</h3>
+<div class="todo">À compléter par le membre 1.</div>
+
+<h3>Visiteur, Template Method, Adaptateur (membre 3)</h3>
+<div class="todo">À compléter par le membre 3.</div>
+
+
+<h2>1. Patrons requis</h2>
+
+<h3>1.1 Fabrique</h3>
+<div class="todo">À compléter par le membre 1 : diagramme de classes, diagramme de séquence, justification.</div>
+
+<h3>1.2 Singleton</h3>
+<div class="todo">À compléter par le membre 1 : diagramme de classes, diagramme de séquence, justification.</div>
+
+<h3>1.3 Stratégie</h3>
+<div class="todo">À compléter par le membre 1 : diagramme de classes, diagramme de séquence, justification.</div>
+
+
+<h3>1.4 Observateur</h3>
+<p><strong>Responsable :</strong> Toky Erick Rabenantoandro</p>
+
+<p><strong>Problème.</strong> Les interfaces (administrateur et client) doivent afficher des données à jour dès que le modèle change, sans que le modèle connaisse leurs classes concrètes ni qu'une interface interroge le modèle en boucle.</p>
+
+<p><strong>Solution.</strong></p>
+<ul>
+  <li><code>Sujet</code> (classe abstraite) garde la liste des observateurs et offre <code>attacher</code>, <code>detacher</code> et <code>notifier</code>.</li>
+  <li><code>Observateur</code> (interface) déclare <code>mettreAJour</code>.</li>
+  <li><code>ModeleSysteme</code> hérite de <code>Sujet</code> et appelle <code>notifier()</code> à la fin de chaque méthode qui change son état.</li>
+  <li><code>InterfaceAdmin</code> et <code>InterfaceClient</code> réalisent <code>Observateur</code>.</li>
+</ul>
+
+<p><strong>Variante choisie : <em>pull</em>, notification déclenchée par le sujet.</strong> <code>mettreAJour()</code> ne transporte aucune donnée ; l'observateur rappelle le modèle (<code>getVoyages</code>, <code>rechercher</code>) pour lire ce qui l'intéresse, puis appelle <code>rafraichir()</code>. Ce choix évite de dicter au modèle ce que chaque interface veut voir : l'interface client filtre selon son critère, l'interface admin affiche tout. Le sujet déclenche lui-même <code>notifier()</code>, ce qui garantit qu'aucun changement n'est oublié par un client du modèle. Aucun observateur ne dépend de l'ordre de notification.</p>
+
+<figure>
+  <img class="diagram" src="Design/images/Patron Observateur.svg" alt="Diagramme de classes du patron Observateur">
+  <figcaption>Figure 1 – Diagramme de classes du patron Observateur. Fichier : Design/images/Patron Observateur.svg</figcaption>
+</figure>
+
+<figure>
+  <img class="diagram" src="Design/images/DS - Patron Observateur.svg" alt="Diagramme de séquence du patron Observateur">
+  <figcaption>Figure 2 – Diagramme de séquence : un changement du modèle notifie les deux interfaces. Fichier : Design/images/DS - Patron Observateur.svg</figcaption>
+</figure>
+
+
+<h3>1.5 Commande</h3>
+<p><strong>Responsable :</strong> Toky Erick Rabenantoandro</p>
+
+<p><strong>Problème.</strong> L'administrateur doit pouvoir annuler ses opérations, plusieurs fois de suite, sans que le contrôleur connaisse le détail de chaque opération.</p>
+
+<p><strong>Solution.</strong></p>
+<ul>
+  <li><code>Commande</code> (interface) déclare <code>executer()</code> et <code>annuler()</code>.</li>
+  <li><code>AjouterVoyage</code>, <code>RetirerVoyage</code> et <code>ModifierPrix</code> sont les commandes concrètes. Chacune délègue le travail au receveur <code>ModeleSysteme</code> et garde ce qu'il faut pour défaire son effet (le voyage ajouté ou retiré, l'ancien prix).</li>
+  <li><code>GestionnaireCommandes</code> est l'invocateur : il exécute une commande, l'empile dans <code>historique</code>, et <code>annuler()</code> dépile la dernière commande et appelle son <code>annuler()</code>.</li>
+  <li><code>ControleurAdmin</code> est le client : il crée la commande et la confie au gestionnaire.</li>
+</ul>
+
+<p><strong>Variante choisie : annulation multiple, sans refaire.</strong> L'historique est une pile, donc on annule dans l'ordre inverse des exécutions. Le « refaire » n'est pas demandé et n'est pas implémenté.</p>
+
+<figure>
+  <img class="diagram" src="Design/images/Patron commandes.svg" alt="Diagramme de classes du patron Commande">
+  <figcaption>Figure 3 – Diagramme de classes du patron Commande. Fichier : Design/images/Patron commandes.svg</figcaption>
+</figure>
+
+<figure>
+  <img class="diagram" src="Design/images/DS - Patron commandes.svg" alt="Diagramme de séquence du patron Commande">
+  <figcaption>Figure 4 – Diagramme de séquence : exécution d'une commande et mise dans l'historique. Fichier : Design/images/DS - Patron commandes.svg</figcaption>
+</figure>
+
+
+<h3>1.6 Visiteur</h3>
+<div class="todo">À compléter par le membre 3 : diagramme de classes, diagramme de séquence, justification.</div>
+
+
+<h2>2. Patrons additionnels</h2>
+
+<h3>2.1 Template Method</h3>
+<div class="todo">À compléter par le membre 3.</div>
+
+<h3>2.2 Adaptateur</h3>
+<div class="todo">À compléter par le membre 3.</div>
+
+
+<h2>3. Diagramme de paquets</h2>
+<div class="todo">À compléter (voir Design/images/Diagramme de paquets). Faire apparaître <code>Sujet</code>, <code>Observateur</code> et <code>ModeleSysteme</code> dans <code>catalogue</code>, et les classes de commande dans <code>application</code>.</div>
+
+
+<h2>4. Discussion et justification de la qualité du design</h2>
+<p><strong>Responsable :</strong> Toky Erick Rabenantoandro (portion Observateur et Commande)</p>
+
+<p>Les mesures chiffrées du devoir 2 (<code>Design/metriques.json</code> du DM2) servent de point de comparaison. Elles n'ont pas été recalculées pour le DM3 ; les conclusions ci-dessous portent donc sur la structure du design, non sur de nouveaux chiffres.</p>
+
+<h3>Couplage</h3>
+<ul>
+  <li><strong>Le modèle ne connaît pas les interfaces.</strong> <code>ModeleSysteme</code> ne voit que l'interface <code>Observateur</code>. La dépendance va de la présentation vers le catalogue et jamais dans l'autre sens, donc le graphe des paquets reste acyclique (ADP).</li>
+  <li><strong>Sens des dépendances de paquets.</strong> <code>presentation</code> (I = 0,67 au DM2) dépend maintenant aussi de <code>catalogue</code> (I = 0,57), moins instable qu'elle : le principe des dépendances stables (SDP) est respecté.</li>
+  <li><strong>Commande.</strong> <code>GestionnaireCommandes</code> ne dépend que de l'interface <code>Commande</code>. Il ignore les commandes concrètes et le modèle. Chaque commande concrète dépend de <code>ModeleSysteme</code> par une association simple (couplage par données, jamais par contenu : les attributs sont privés).</li>
+  <li><strong>Couplage accepté.</strong> En variante <em>pull</em>, chaque observateur garde une référence vers <code>ModeleSysteme</code> pour relire son état. C'est un couplage de plus qu'en variante <em>push</em>, accepté parce qu'il évite un paramètre de notification adapté à chaque interface.</li>
+  <li><strong>Contrôleur plus léger.</strong> <code>ControleurAdmin</code> n'a plus à détenir les trois catalogues : il passe par <code>modele</code> et par les commandes, ce qui réduit ses dépendances directes.</li>
+</ul>
+
+<h3>Cohésion</h3>
+<ul>
+  <li><code>Sujet</code> ne fait que gérer la liste des observateurs ; <code>ModeleSysteme</code> ne fait que gérer les données et déclencher la notification.</li>
+  <li>Chaque commande concrète n'a qu'une raison de changer (SRP) : une opération et son annulation. <code>GestionnaireCommandes</code> ne s'occupe que de l'historique.</li>
+  <li>Cohésion fonctionnelle des méthodes : <code>attacher</code>, <code>detacher</code>, <code>notifier</code>, <code>executer</code> et <code>annuler</code> réalisent chacune une tâche.</li>
+</ul>
+
+<h3>Principes de conception</h3>
+<ul>
+  <li><strong>OCP.</strong> Ajouter un observateur (par exemple une interface de statistiques) ou une commande (par exemple modifier un voyage) ne change ni le sujet ni le gestionnaire.</li>
+  <li><strong>DIP.</strong> Le modèle dépend de l'abstraction <code>Observateur</code> ; le gestionnaire dépend de l'abstraction <code>Commande</code>.</li>
+  <li><strong>LSP et ISP.</strong> Les observateurs concrets et les commandes concrètes respectent le contrat de leur interface, qui ne contient que ce qui sert : une opération pour <code>Observateur</code>, deux pour <code>Commande</code>.</li>
+  <li><strong>GRASP.</strong> <em>Contrôleur</em> et <em>Créateur</em> : <code>ControleurAdmin</code> reçoit l'opération système et crée la commande. <em>Expert</em> : <code>ModeleSysteme</code> détient les données qu'il modifie. <em>Indirection</em> et <em>Variations protégées</em> : les interfaces <code>Observateur</code> et <code>Commande</code> isolent les points de variation.</li>
+  <li><strong>Loi de Demeter.</strong> Le contrôleur parle au gestionnaire, pas au modèle à travers lui ; les observateurs ne traversent pas le modèle pour atteindre les voyages.</li>
+</ul>
+
+<h3>Limites et compromis</h3>
+<ul>
+  <li><strong><code>ModeleSysteme</code> est volumineux.</strong> Il regroupe voyages, terminaux, compagnies et registre ; son fardeau est élevé. Cela se justifie par son rôle de receveur et de sujet unique, mais une prochaine étape serait de le scinder en répertoires qui se notifient eux-mêmes.</li>
+  <li><strong>Notification grossière.</strong> En <em>pull</em>, chaque changement réveille tous les observateurs, même ceux que le changement n'intéresse pas. Pour un système de cette taille, le coût est négligeable.</li>
+  <li><strong>Annulation limitée.</strong> Seules les opérations de l'administrateur s'annulent. Annuler une réservation de client demanderait de rembourser le paiement, ce qui sort du patron.</li>
+  <li><strong>Historique non borné.</strong> La pile grandit tant que le programme tourne ; il faudrait une limite si le système restait en marche longtemps.</li>
+</ul>
+
+
+<h2>5. Code Java</h2>
+<p>Le code est généré à partir du projet Visual Paradigm (<em>Instant Generator</em>), puis complété à la main là où le diagramme ne décrit pas le corps des méthodes.</p>
+<ul>
+  <li><code>Sujet</code> : liste des observateurs, <code>attacher</code>, <code>detacher</code>, <code>notifier</code>.</li>
+  <li><code>ModeleSysteme</code> : appelle <code>notifier()</code> à la fin de <code>ajouterVoyage</code>, <code>retirerVoyage</code>, <code>modifierPrix</code> et <code>reserver</code>.</li>
+  <li>Commandes : <code>executer()</code> appelle le modèle, <code>annuler()</code> fait l'opération inverse avec les données gardées à l'exécution.</li>
+  <li><code>GestionnaireCommandes</code> : <code>Stack&lt;Commande&gt;</code>.</li>
+  <li><code>ControleurAdmin</code> : crée les commandes et les passe au gestionnaire ; <code>annuler()</code> délègue au gestionnaire.</li>
+</ul>
+<div class="todo">À compléter : instructions de compilation (voir aussi Code/readme.txt) et interface graphique bonus, si réalisée.</div>
+
+
+<h2>Distribution des tâches</h2>
+<ul>
+  <li><strong>Membre 1 :</strong> à compléter (Fabrique, Singleton, Stratégie, leurs diagrammes et leur justification).</li>
+  <li><strong>Membre 2 – Toky (33 %) :</strong> Observateur et Commande (diagrammes de classes et de séquence) ; discussion sur la qualité du design ; génération du code Java, implémentation et opérations d'administration avec annulation.</li>
+  <li><strong>Membre 3 :</strong> à compléter (Visiteur, Template Method, Adaptateur, diagramme de paquets).</li>
+</ul>
+
+</div>
+</body>
+</html>

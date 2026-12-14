@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ProjectsViewInfo>
-	<DiagramOpenInfos activeDiagramId="8qqBjkWAUAAAbQw1">
-		<Info bounds="Re:0.0,0.0,1510.0,664.0" diagramId="8qqBjkWAUAAAbQw1" maximized="true" offsetX="0" offsetY="0"/>
+	<DiagramOpenInfos activeDiagramId="vKA2TkWAUAAAbR_Q">
+		<Info bounds="Re:0.0,0.0,0.0,0.0" diagramId="8qqBjkWAUAAAbQw1" maximized="true" offsetX="0" offsetY="0"/>
+		<Info bounds="Re:0.0,0.0,0.0,0.0" diagramId="ZtFSTkWAUAAAbRWb" maximized="true" offsetX="0" offsetY="0"/>
+		<Info bounds="Re:0.0,0.0,1494.0,656.0" diagramId="vKA2TkWAUAAAbR_Q" maximized="true" offsetX="1880" offsetY="0"/>
 	</DiagramOpenInfos>
 	<DiagramLastActivated>
-		<Diagram id="8qqBjkWAUAAAbQw1" time="1797200631365"/>
+		<Diagram id="vKA2TkWAUAAAbR_Q" time="1797216011719"/>
+		<Diagram id="ZtFSTkWAUAAAbRWb" time="1797216011669"/>
+		<Diagram id="8qqBjkWAUAAAbQw1" time="1797213817841"/>
 	</DiagramLastActivated>
 </ProjectsViewInfo>

@@ -1,26 +1,43 @@
 package application;
 
+import java.util.HashMap;
 import java.util.Map;
 import commun.ModeTransport;
 import transport.FabriqueTransport;
+import transport.Voyage;
 import catalogue.ModeleSysteme;
 
+/**
+ * Patron Commande : client. Cree les commandes de l'administrateur
+ * et les confie a l'invocateur GestionnaireCommandes.
+ */
 public class ControleurAdmin implements IServiceAdmin {
-	private Map<ModeTransport, FabriqueTransport> fabriques;
+	private Map<ModeTransport, FabriqueTransport> fabriques = new HashMap<ModeTransport, FabriqueTransport>();
 	private ModeleSysteme modele;
-	public GestionnaireCommandes unnamed_GestionnaireCommandes_;
+	private GestionnaireCommandes gestionnaire = new GestionnaireCommandes();
 
-	public void ajouterVoyage() {
-		throw new UnsupportedOperationException();
+	public ControleurAdmin(ModeleSysteme modele) {
+		this.modele = modele;
 	}
 
-	public void annuler() {
-		throw new UnsupportedOperationException();
+	public void ajouterVoyage(Voyage v) {
+		gestionnaire.executer(new AjouterVoyage(modele, v));
 	}
 
-	public void modifierPrix() {
-		throw new UnsupportedOperationException();
+	public void retirerVoyage(String numero) {
+		gestionnaire.executer(new RetirerVoyage(modele, numero));
 	}
+
+	public void modifierPrix(String numero, String section, double prix) {
+		gestionnaire.executer(new ModifierPrix(modele, numero, section, prix));
+	}
+
+	/** Annule la derniere operation de l'administrateur. */
+	public boolean annuler() {
+		return gestionnaire.annuler();
+	}
+
+	// Operations de creation : passent par les fabriques (patron Fabrique, autre membre).
 
 	public void creerCompagnie(String mode, String code, String nom) {
 		throw new UnsupportedOperationException();

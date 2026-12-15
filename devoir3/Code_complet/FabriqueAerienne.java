@@ -22,14 +22,17 @@ public class FabriqueAerienne implements FabriqueTransport {
 	}
 
 	public Compagnie creerCompagnie(String code, String nom) {
-		throw new UnsupportedOperationException();
+		return new CompagnieAerienne(code, nom);
 	}
 
 	public Vehicule creerVehicule(Compagnie c, String id) {
-		throw new UnsupportedOperationException();
+		if (!(c instanceof CompagnieAerienne)) {
+			throw new IllegalArgumentException("Compagnie incompatible");
+		}
+		return new Avion((CompagnieAerienne) c, id);
 	}
 
 	public Terminal creerTerminal(String code, String ville) {
-		throw new UnsupportedOperationException();
+		return new Aeroport(code, ville);
 	}
 }

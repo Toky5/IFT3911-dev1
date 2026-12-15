@@ -22,14 +22,17 @@ public class FabriqueNavale implements FabriqueTransport {
 	}
 
 	public Compagnie creerCompagnie(String code, String nom) {
-		throw new UnsupportedOperationException();
+		return new CompagnieCroisiere(code, nom);
 	}
 
 	public Vehicule creerVehicule(Compagnie c, String id) {
-		throw new UnsupportedOperationException();
+		if (!(c instanceof CompagnieCroisiere)) {
+			throw new IllegalArgumentException("Compagnie incompatible");
+		}
+		return new Paquebot((CompagnieCroisiere) c, id);
 	}
 
 	public Terminal creerTerminal(String code, String ville) {
-		throw new UnsupportedOperationException();
+		return new Port(code, ville);
 	}
 }

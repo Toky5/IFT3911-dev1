@@ -22,14 +22,17 @@ public class FabriqueFerroviaire implements FabriqueTransport {
 	}
 
 	public Compagnie creerCompagnie(String code, String nom) {
-		throw new UnsupportedOperationException();
+		return new CompagnieFerroviaire(code, nom);
 	}
 
 	public Vehicule creerVehicule(Compagnie c, String id) {
-		throw new UnsupportedOperationException();
+		if (!(c instanceof CompagnieFerroviaire)) {
+			throw new IllegalArgumentException("Compagnie incompatible");
+		}
+		return new Train((CompagnieFerroviaire) c, id);
 	}
 
 	public Terminal creerTerminal(String code, String ville) {
-		throw new UnsupportedOperationException();
+		return new Gare(code, ville);
 	}
 }

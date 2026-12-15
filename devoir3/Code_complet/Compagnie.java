@@ -5,6 +5,14 @@ public abstract class Compagnie {
 	private String nom;
 	private double pleinTarif;
 
+	protected Compagnie() {
+	}
+
+	protected Compagnie(String code, String nom) {
+		this.code = code;
+		this.nom = nom;
+	}
+
 	public double getPrix(ITypeSection t) {
 		throw new UnsupportedOperationException();
 	}

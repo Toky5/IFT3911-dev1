@@ -10,8 +10,8 @@ public abstract class Voyage implements IOffre {
 	private String numero;
 	private DateHeure depart;
 	private DateHeure arrivee;
-	private java.util.Vector<Reservation> reservations;
-	private IStrategieAttribution strategie;
+	private java.util.Vector<Reservation> reservations = new java.util.Vector<>();
+	private IStrategieAttribution strategie = new attribution.AttributionPremiereLibre();
 
 	public abstract boolean correspond(CritereRecherche c);
 	
@@ -27,7 +27,6 @@ public abstract class Voyage implements IOffre {
 			throw new IllegalArgumentException("L'arrivee doit suivre le depart");
 		}
 
-		this.reservations = new java.util.Vector<>();
 	}
 
 	public void setStrategie(IStrategieAttribution strategie) {
@@ -36,14 +35,45 @@ public abstract class Voyage implements IOffre {
 		);
 	}
 
-	public int getNbUnitesLibres(ITypeSection t) {
-		throw new UnsupportedOperationException();
+	public synchronized int getNbUnitesLibres(ITypeSection t) {
+		return getUnitesLibres(t).size();
 	}
 
-	public Reservation reserver(ITypeSection t, Priorite p) {
-		throw new UnsupportedOperationException();
+	public synchronized Reservation reserver(ITypeSection t, Priorite p) {
+		java.util.Objects.requireNonNull(p, "La priorite est obligatoire");
+
+		java.util.List<UniteReservable> libres = getUnitesLibres(t);
+
+		UniteReservable choisie = strategie.choisir(
+			java.util.Collections.unmodifiableList(libres), p);
+
+		if (choisie == null || !libres.contains(choisie)) {
+			throw new IllegalStateException(
+				"La strategie a retourne une unite invalide"
+			);
+		}
+
+		Reservation reservation = new Reservation(this, choisie);
+		reservations.add(reservation);
+		return reservation;
 	}
 
+	private java.util.List<UniteReservable> getUnitesLibres(ITypeSection t) {
+		java.util.List<UniteReservable> libres = new java.util.ArrayList<>(
+			getVehicule().getSection(t).getUnites()
+		);
+
+		DateHeure maintenant = new DateHeure(java.time.LocalDateTime.now());
+
+		for (Reservation reservation : reservations) {
+			if (reservation.estActive(maintenant)) {
+				libres.remove(reservation.getUnite());
+			}
+		}
+
+		return libres;
+	}
+	
 	public double getPrix(IReservable u) {
 		throw new UnsupportedOperationException();
 	}

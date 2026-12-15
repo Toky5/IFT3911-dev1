@@ -13,6 +13,15 @@ public class Croisiere extends Voyage {
 	private java.util.Vector<Escale> escales =
         new java.util.Vector<>();
 
+
+	public Croisiere() {
+	}
+
+	public Croisiere(Paquebot paquebot, String numero, String depart, String arrivee) {
+		super(numero, depart, arrivee);
+		this.paquebot = java.util.Objects.requireNonNull(paquebot);
+	}
+
 	public boolean correspond(CritereRecherche c) {
 		throw new UnsupportedOperationException();
 	}

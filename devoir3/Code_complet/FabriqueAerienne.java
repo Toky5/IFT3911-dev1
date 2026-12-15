@@ -18,7 +18,10 @@ public class FabriqueAerienne implements FabriqueTransport {
 	}
 
 	public Voyage creerVoyage(Vehicule v, String numero, String depart, String arrivee) {
-		throw new UnsupportedOperationException();
+		if (!(v instanceof Avion)) {
+			throw new IllegalArgumentException("Vehicule incompatible");
+		}
+		return new Vol((Avion) v, numero, depart, arrivee);
 	}
 
 	public Compagnie creerCompagnie(String code, String nom) {

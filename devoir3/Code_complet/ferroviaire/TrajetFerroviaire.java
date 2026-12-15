@@ -13,6 +13,14 @@ public class TrajetFerroviaire extends Voyage {
 	private java.util.Vector<Arret> arrets =
         new java.util.Vector<>();
 
+	public TrajetFerroviaire() {
+	}
+
+	public TrajetFerroviaire(Train train, String numero, String depart, String arrivee) {
+		super(numero, depart, arrivee);
+		this.train = java.util.Objects.requireNonNull(train);
+	}
+
 	public boolean correspond(CritereRecherche c) {
 		throw new UnsupportedOperationException();
 	}

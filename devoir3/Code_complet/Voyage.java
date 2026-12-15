@@ -15,6 +15,20 @@ public abstract class Voyage implements IOffre {
 
 	public abstract boolean correspond(CritereRecherche c);
 	
+	protected Voyage() {
+	}
+
+	protected Voyage(String numero, String depart, String arrivee) {
+		this.numero = numero;
+		this.depart = new DateHeure(java.time.LocalDateTime.parse(depart));
+		this.arrivee = new DateHeure(java.time.LocalDateTime.parse(arrivee));
+
+		if (!this.arrivee.getValeur().isAfter(this.depart.getValeur())) {
+			throw new IllegalArgumentException("L'arrivee doit suivre le depart");
+		}
+
+		this.reservations = new java.util.Vector<>();
+	}
 
 	public int getNbUnitesLibres(ITypeSection t) {
 		throw new UnsupportedOperationException();

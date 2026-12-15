@@ -12,6 +12,14 @@ public class Vol extends Voyage {
 	private Aeroport origine;
 	private Aeroport destination;
 
+	public Vol() {
+	}
+
+	public Vol(Avion avion, String numero, String depart, String arrivee) {
+		super(numero, depart, arrivee);
+		this.avion = java.util.Objects.requireNonNull(avion);
+	}
+
 	public boolean correspond(CritereRecherche c) {
 		throw new UnsupportedOperationException();
 	}

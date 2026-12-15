@@ -18,7 +18,10 @@ public class FabriqueFerroviaire implements FabriqueTransport {
 	}
 
 	public Voyage creerVoyage(Vehicule v, String numero, String depart, String arrivee) {
-		throw new UnsupportedOperationException();
+		if (!(v instanceof Train)) {
+			throw new IllegalArgumentException("Vehicule incompatible");
+		}
+		return new TrajetFerroviaire((Train) v, numero, depart, arrivee);
 	}
 
 	public Compagnie creerCompagnie(String code, String nom) {

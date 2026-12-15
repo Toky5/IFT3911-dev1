@@ -30,6 +30,12 @@ public abstract class Voyage implements IOffre {
 		this.reservations = new java.util.Vector<>();
 	}
 
+	public void setStrategie(IStrategieAttribution strategie) {
+		this.strategie = java.util.Objects.requireNonNull(
+			strategie, "La strategie est obligatoire"
+		);
+	}
+
 	public int getNbUnitesLibres(ITypeSection t) {
 		throw new UnsupportedOperationException();
 	}

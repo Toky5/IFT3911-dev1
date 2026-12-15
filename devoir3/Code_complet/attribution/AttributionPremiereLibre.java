@@ -8,6 +8,14 @@ import transport.IStrategieAttribution;
 public class AttributionPremiereLibre implements IStrategieAttribution {
 
 	public UniteReservable choisir(List<UniteReservable> libres, Priorite p) {
-		throw new UnsupportedOperationException();
+		java.util.Objects.requireNonNull(
+			libres, "La liste des unites est obligatoire"
+		);
+
+		if (libres.isEmpty()) {
+			throw new java.util.NoSuchElementException("Aucune unite disponible");
+		}
+
+		return libres.get(0);
 	}
 }

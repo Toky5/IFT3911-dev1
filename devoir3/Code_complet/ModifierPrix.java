@@ -2,18 +2,26 @@ package application;
 
 import catalogue.ModeleSysteme;
 
-public class ModifierPrix {
+public class ModifierPrix implements Commande {
 	private String id;
 	private String section;
 	private double nouveauPrix;
 	private double ancienPrix;
-	public ModeleSysteme modele;
+	private ModeleSysteme modele;
+
+	public ModifierPrix(ModeleSysteme modele, String id, String section, double nouveauPrix) {
+		this.modele = modele;
+		this.id = id;
+		this.section = section;
+		this.nouveauPrix = nouveauPrix;
+	}
 
 	public void executer() {
-		throw new UnsupportedOperationException();
+		// on garde l'ancien prix pour pouvoir le remettre
+		ancienPrix = modele.modifierPrix(id, section, nouveauPrix);
 	}
 
 	public void annuler() {
-		throw new UnsupportedOperationException();
+		modele.modifierPrix(id, section, ancienPrix);
 	}
 }

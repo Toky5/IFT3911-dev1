@@ -1,12 +1,9 @@
 package application;
 
-public class Commande {
+/** Patron Commande : operation de l'administrateur, executable et annulable. */
+public interface Commande {
 
-	public void executer() {
-		throw new UnsupportedOperationException();
-	}
+	public void executer();
 
-	public void annuler() {
-		throw new UnsupportedOperationException();
-	}
+	public void annuler();
 }

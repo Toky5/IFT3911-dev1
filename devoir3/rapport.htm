@@ -1,0 +1,2635 @@
+
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Rapport – IFT 3911 – Devoir maison 3</title>
+
+<style>
+  body {
+    margin: 0;
+    background: #f3f5f8;
+    color: #18212d;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .page {
+    max-width: 990px;
+    margin: 24px auto;
+    padding: 30px 38px 44px;
+    background: white;
+    border: 1px solid #dfe5ec;
+  }
+
+  h1 {
+    font-size: 29px;
+    margin-bottom: 5px;
+  }
+
+  .subtitle {
+    color: #465569;
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+
+  h2 {
+    margin-top: 38px;
+    color: #c72f2f;
+    font-size: 21px;
+    border-bottom: 1px solid #dfe5ec;
+    padding-bottom: 5px;
+  }
+
+  h3 {
+    margin-top: 24px;
+    font-size: 17px;
+  }
+
+  h4 {
+    margin-top: 18px;
+    font-size: 15px;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 12px 0 16px;
+    font-size: 14px;
+  }
+
+  th, td {
+    border: 1px solid #b7c0cb;
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background: #f0f3f6;
+  }
+
+  img.diagram {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #c9d2dc;
+    margin: 10px auto;
+  }
+
+  figure {
+    margin: 12px 0 22px;
+  }
+
+  figcaption, .fichier {
+    font-size: 13px;
+    color: #647083;
+    margin: 5px 0 10px;
+  }
+
+  .todo {
+    border-left: 3px solid #a7b2c1;
+    background: #f8fafc;
+    padding: 10px 14px;
+    margin: 10px 0 14px;
+    color: #4f5e71;
+  }
+
+  .note {
+    background: #f6f7fa;
+    border: 1px solid #dfe5ec;
+    padding: 12px 15px;
+    margin: 14px 0;
+  }
+
+  .small {
+    color: #647083;
+    font-size: 13px;
+  }
+
+  pre {
+    background: #f8fafc;
+    border: 1px solid #dfe5ec;
+    padding: 11px 13px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+  }
+
+  code {
+    font-family: Consolas, monospace;
+    font-size: 13px;
+  }
+
+  a {
+    color: #225a8b;
+  }
+
+  .footer {
+    margin-top: 30px;
+    border-top: 1px solid #dfe5ec;
+    padding-top: 12px;
+    color: #647083;
+    font-size: 13px;
+  }
+
+  @media print {
+    body {
+      background: white;
+    }
+
+    .page {
+      border: 0;
+      margin: 0;
+      max-width: none;
+    }
+
+    img, pre, table {
+      page-break-inside: avoid;
+    }
+  }
+</style>
+</head>
+
+<body>
+<div class="page">
+
+<h1>Rapport</h1>
+
+<p class="subtitle">
+    IFT 3911 – Devoir 3 – Patrons de conception
+</p>
+
+<table>
+    <tr>
+        <th>Nom</th>
+        <th>Matricule (4 derniers chiffres)</th>
+        <th>Courriel</th>
+        <th>Temps consacré au devoir</th>
+    </tr>
+
+    <tr>
+        <td>Toky Erick Rabenantoandro</td>
+        <td>6409</td>
+        <td>toky.erick.rabenantoandro@umontreal.ca</td>
+        <td>24 heures</td>
+    </tr>
+
+    <tr>
+        <td>Gabriel Barroso Magno Viana</td>
+        <td>3304</td>
+        <td>gabriel.barroso.magno.viana@umontreal.ca</td>
+        <td>À confirmer</td>
+    </tr>
+
+    <tr>
+        <td>Jad Idrissi</td>
+        <td>8693</td>
+        <td>jad.idrissi@umontreal.ca</td>
+        <td>À confirmer</td>
+    </tr>
+</table>
+
+<p>
+    <strong>Dépôt GitHub :</strong>
+    <a href="https://github.com/Toky5/IFT3911-dev1">
+        https://github.com/Toky5/IFT3911-dev1
+    </a>
+</p>
+
+<p>
+    <strong>Personne responsable de la remise :</strong>
+    À confirmer.
+</p>
+
+
+<!-- ===================================== -->
+<!-- FICHIERS REMIS                        -->
+<!-- ===================================== -->
+
+<h2>Fichiers remis</h2>
+
+<p>
+    Le présent rapport décrit l'évolution du système
+    de réservation de voyages développé dans les
+    devoirs maison 1 et 2.
+</p>
+
+<p>
+    Le design logiciel a été enrichi par l'intégration
+    de différents patrons de conception.
+    Le code Java a été généré à partir du modèle
+    Visual Paradigm, puis complété.
+</p>
+
+<p>
+    L'organisation prévue pour la remise finale
+    est la suivante :
+</p>
+
+<pre>
+rapport.htm
+readme.txt
+
+Design/
+    projet.vpp
+    images/
+        Classes - noyau.svg
+        Classes - modes de transport.svg
+        Patron Observateur.svg
+        DS - Patron Observateur.svg
+        Patron commandes.svg
+        DS - patron commandes.svg
+        Patron Visiteur.svg
+        DS - Patron Visiteur.svg
+        Patron Template Method.svg
+        Patron Adaptateur.svg
+        Diagramme de paquets.jpg
+        DS - Verifier les voyages.svg
+        DS - Reserver une unite.svg
+        DS - Payer une reservation.svg
+
+Code/
+    Sources Java du système
+    build.xml
+</pre>
+
+<p class="fichier">
+    Projet Visual Paradigm :
+    <a href="Design/projet.vpp">
+        Design/projet.vpp
+    </a>
+</p>
+
+<div class="todo">
+    Avant la remise, réunir les sources Java dans
+    le dossier Code, compléter le fichier readme.txt
+    et vérifier les fichiers et les liens du rapport.
+    La version de travail compilée se trouve
+    actuellement dans Code_complet.
+</div>
+
+
+<!-- ===================================== -->
+<!-- HYPOTHÈSES GÉNÉRALES                  -->
+<!-- ===================================== -->
+
+<h2>Hypothèses générales</h2>
+
+<ul>
+    <li>
+        Les exigences fonctionnelles du DM1 et les
+        hypothèses métier du DM2 restent la référence
+        pour le système de réservation.
+    </li>
+
+    <li>
+        Une réservation concerne une seule unité
+        d'un seul voyage.
+    </li>
+
+    <li>
+        Une réservation non payée après 24 heures
+        doit expirer et libérer l'unité correspondante.
+    </li>
+
+    <li>
+        Les codes des terminaux sont uniques.
+    </li>
+
+    <li>
+        Le prix d'une unité est calculé à partir
+        du plein tarif et du coefficient associé
+        au type de section.
+    </li>
+
+    <li>
+        Dans le cas d'une croisière, le port de départ
+        est également le port d'arrivée.
+    </li>
+
+    <li>
+        Le service bancaire externe est simulé.
+        Aucune transaction financière réelle
+        n'est effectuée.
+    </li>
+
+    <li>
+        Les montants transmis au service bancaire
+        externe sont exprimés en cents.
+    </li>
+
+    <li>
+        La classe auxiliaire <code>DateHeure</code>
+        encapsule le type <code>LocalDateTime</code>
+        dans l'implémentation Java.
+    </li>
+</ul>
+
+<p class="small">
+    La conformité de l'implémentation finale à ces
+    hypothèses doit être vérifiée lors des tests
+    fonctionnels.
+</p>
+
+
+<!-- ===================================== -->
+<!-- 1. DESIGN LOGICIEL                    -->
+<!-- ===================================== -->
+
+<h2>1. Design logiciel – Patrons requis</h2>
+
+<p>
+    Le design logiciel du devoir maison 2 a été
+    utilisé comme point de départ.
+    Les patrons de conception permettent de mieux
+    répartir les responsabilités, de faciliter
+    l'évolution du système et de limiter certaines
+    formes de couplage.
+</p>
+
+<figure>
+    <img
+        class="diagram"
+        src="Design/images/Classes - noyau.svg"
+        alt="Diagramme de classes - noyau">
+
+    <figcaption>
+        Figure 1 – Diagramme de classes du noyau.
+    </figcaption>
+</figure>
+
+<figure>
+    <img
+        class="diagram"
+        src="Design/images/Classes - modes de transport.svg"
+        alt="Diagramme de classes - modes de transport">
+
+    <figcaption>
+        Figure 2 – Diagramme de classes des modes
+        de transport.
+    </figcaption>
+</figure>
+
+
+<!-- ===================================== -->
+<!-- 1.1 FABRIQUE                          -->
+<!-- ===================================== -->
+
+<h3>1.1 Patron Fabrique</h3>
+
+<p>
+    Dans le design du DM2, l'abstraction
+    <code>FabriqueTransport</code> permet de
+    définir les opérations de création des objets
+    propres à chaque mode de transport.
+</p>
+
+<p>
+    Les fabriques concrètes
+    <code>FabriqueAerienne</code>,
+    <code>FabriqueFerroviaire</code> et
+    <code>FabriqueNavale</code>
+    spécialisent la création des objets associés
+    à leur mode respectif.
+</p>
+
+<p>
+    Cette organisation correspond à une fabrique
+    abstraite permettant de créer des familles
+    d'objets compatibles.
+</p>
+
+<div class="todo">
+    À compléter par le membre responsable :
+    modifications apportées dans le DM3,
+    variante retenue, diagramme de classes,
+    diagramme de séquence ou de collaboration
+    et justification du patron.
+</div>
+
+
+<!-- ===================================== -->
+<!-- 1.2 SINGLETON                         -->
+<!-- ===================================== -->
+
+<h3>1.2 Patron Singleton</h3>
+
+<p>
+    Le patron Singleton vise à garantir l'existence
+    d'une instance unique de chaque fabrique concrète.
+</p>
+
+<p>
+    Il permet de contrôler l'instanciation des
+    fabriques et d'offrir un mécanisme d'accès
+    à leur instance.
+</p>
+
+<div class="todo">
+    À compléter par le membre responsable :
+    variante du Singleton, mécanisme d'instanciation,
+    diagramme de classes et justification.
+</div>
+
+
+<!-- ===================================== -->
+<!-- 1.3 STRATÉGIE                         -->
+<!-- ===================================== -->
+
+<h3>1.3 Patron Stratégie</h3>
+
+<p>
+    Le patron Stratégie permet d'encapsuler les
+    différentes politiques d'attribution des unités
+    disponibles.
+</p>
+
+<p>
+    Dans le design du DM2, l'interface
+    <code>IStrategieAttribution</code>
+    définit le contrat commun des stratégies.
+</p>
+
+<p>
+    Les classes
+    <code>AttributionParPriorite</code> et
+    <code>AttributionPremiereLibre</code>
+    représentent des comportements distincts
+    de sélection des unités.
+</p>
+
+<p>
+    La délégation permet de modifier une politique
+    d'attribution sans modifier directement
+    l'algorithme général de réservation.
+</p>
+
+<div class="todo">
+    À compléter par le membre responsable :
+    modifications du DM3, variante retenue,
+    diagramme de classes, diagramme de séquence
+    et justification.
+</div>
+
+
+<!-- ===================================== -->
+<!-- 1.4 OBSERVATEUR                       -->
+<!-- ===================================== -->
+
+<h3>1.4 Patron Observateur</h3>
+
+<p>
+    Le patron Observateur permet de notifier
+    les composants intéressés lorsqu'une
+    modification du modèle survient.
+</p>
+
+<p>
+    Le diagramme introduit les éléments
+    <code>Sujet</code>,
+    <code>Observateur</code> et
+    <code>ModeleSysteme</code>.
+</p>
+
+<p>
+    Les classes <code>InterfaceAdmin</code> et
+    <code>InterfaceClient</code> jouent le rôle
+    d'observateurs du modèle.
+</p>
+
+<p>
+    Lorsqu'une modification pertinente survient,
+    le sujet notifie les observateurs au moyen
+    de l'opération <code>mettreAJour()</code>.
+</p>
+
+<p>
+    Le diagramme de séquence illustre une
+    notification suivie d'une consultation du
+    modèle, correspondant à la variante pull.
+</p>
+
+<figure>
+    <img
+        class="diagram"
+        src="Design/images/Patron Observateur.svg"
+        alt="Diagramme de classes du patron Observateur">
+
+    <figcaption>
+        Figure 3 – Diagramme de classes du
+        patron Observateur.
+    </figcaption>
+</figure>
+
+<figure>
+    <img
+        class="diagram"
+        src="Design/images/DS - Patron Observateur.svg"
+        alt="Diagramme de séquence du patron Observateur">
+
+    <figcaption>
+        Figure 4 – Diagramme de séquence du
+        patron Observateur.
+    </figcaption>
+</figure>
+
+<p>
+    <strong>Responsable :</strong>
+    Toky Erick Rabenantoandro
+</p>
+
+<p>
+    <strong>Problème.</strong>
+    Les deux interfaces doivent afficher des données
+    à jour dès que le modèle change, sans que le modèle
+    connaisse leurs classes concrètes et sans qu'une
+    interface interroge le modèle en boucle.
+</p>
+
+<p>
+    <strong>Solution.</strong>
+</p>
+
+<ul>
+    <li>
+        <code>Sujet</code> (classe abstraite) garde la liste
+        des observateurs et offre <code>attacher()</code>,
+        <code>detacher()</code> et <code>notifier()</code>.
+    </li>
+
+    <li>
+        <code>Observateur</code> est une interface qui
+        déclare <code>mettreAJour()</code>.
+    </li>
+
+    <li>
+        <code>ModeleSysteme</code> hérite de <code>Sujet</code>
+        et regroupe les catalogues et le registre.
+        Il appelle <code>notifier()</code> à la fin de
+        chaque opération qui change son état :
+        <code>ajouterVoyage()</code>, <code>retirerVoyage()</code>,
+        <code>modifierPrix()</code> et <code>reserver()</code>.
+    </li>
+
+    <li>
+        <code>InterfaceAdmin</code> et <code>InterfaceClient</code>
+        réalisent <code>Observateur</code> et s'attachent
+        au modèle à leur création.
+    </li>
+</ul>
+
+<p>
+    <strong>Variante retenue : pull, notification
+    déclenchée par le sujet.</strong>
+    <code>mettreAJour()</code> ne transporte aucune donnée.
+    L'observateur relit lui-même le modèle
+    (<code>getVoyages()</code> pour l'administrateur,
+    <code>rechercher(critere)</code> pour le client),
+    puis appelle <code>rafraichir()</code>.
+    Le modèle n'a donc pas à savoir ce que chaque
+    interface veut afficher.
+    Comme le sujet déclenche lui-même la notification,
+    aucun changement ne peut être oublié par un client
+    du modèle.
+    Aucun observateur ne dépend de l'ordre
+    dans lequel il est notifié.
+</p>
+
+
+<!-- ===================================== -->
+<!-- 1.5 COMMANDE                          -->
+<!-- ===================================== -->
+
+<h3>1.5 Patron Commande</h3>
+
+<p>
+    Le patron Commande encapsule une opération
+    dans un objet distinct.
+</p>
+
+<p>
+    L'interface <code>Commande</code> définit
+    les opérations <code>executer()</code> et
+    <code>annuler()</code>.
+</p>
+
+<p>
+    Les classes
+    <code>AjouterVoyage</code>,
+    <code>RetirerVoyage</code> et
+    <code>ModifierPrix</code>
+    représentent différentes opérations
+    administratives.
+</p>
+
+<p>
+    Le <code>GestionnaireCommandes</code>
+    conserve l'historique des commandes exécutées
+    afin de permettre leur annulation.
+</p>
+
+<p>
+    Le scénario représenté dans le diagramme
+    de séquence illustre l'exécution d'une
+    commande, son ajout à l'historique, puis
+    son retrait et son annulation.
+</p>
+
+<figure>
+    <img
+        class="diagram"
+        src="Design/images/Patron commandes.svg"
+        alt="Diagramme de classes du patron Commande">
+
+    <figcaption>
+        Figure 5 – Diagramme de classes du
+        patron Commande.
+    </figcaption>
+</figure>
+
+<figure>
+    <img
+        class="diagram"
+        src="Design/images/DS - patron commandes.svg"
+        alt="Diagramme de séquence du patron Commande">
+
+    <figcaption>
+        Figure 6 – Diagramme de séquence du
+        patron Commande.
+    </figcaption>
+</figure>
+
+<p>
+    <strong>Responsable :</strong>
+    Toky Erick Rabenantoandro
+</p>
+
+<p>
+    <strong>Problème.</strong>
+    Toutes les opérations de l'administrateur doivent
+    pouvoir être annulées, plusieurs fois de suite,
+    sans que le contrôleur connaisse le détail
+    de chaque opération.
+</p>
+
+<ul>
+    <li>
+        <strong>Client :</strong> <code>ControleurAdmin</code>
+        crée la commande correspondant à l'opération
+        demandée et la confie à l'invocateur.
+    </li>
+
+    <li>
+        <strong>Invocateur :</strong>
+        <code>GestionnaireCommandes</code> exécute la commande,
+        puis l'empile dans son historique.
+        <code>annuler()</code> dépile la dernière commande
+        et appelle son <code>annuler()</code>.
+    </li>
+
+    <li>
+        <strong>Commandes concrètes :</strong>
+        <code>AjouterVoyage</code>, <code>RetirerVoyage</code>
+        et <code>ModifierPrix</code> délèguent le travail
+        au receveur et gardent ce qu'il faut pour défaire
+        leur effet : le voyage ajouté, le voyage retiré
+        ou l'ancien prix.
+    </li>
+
+    <li>
+        <strong>Receveur :</strong> <code>ModeleSysteme</code>,
+        qui est aussi le sujet du patron Observateur.
+        Une annulation passe donc par le modèle et
+        met elle aussi les interfaces à jour.
+    </li>
+</ul>
+
+<p>
+    <strong>Variante retenue : annulation multiple,
+    sans refaire.</strong>
+    L'historique est une pile ; les commandes sont annulées
+    dans l'ordre inverse de leur exécution.
+    Chaque commande garde un état minimal plutôt qu'un
+    instantané complet du modèle (pas de Mémento) :
+    une opération ne change qu'un voyage ou qu'un prix.
+    Le « refaire » n'est pas demandé et n'est pas implémenté.
+</p>
+
+
+<!-- ===================================== -->
+<!-- 1.6 VISITEUR — GABRIEL                -->
+<!-- ===================================== -->
+
+<h3>1.6 Patron Visiteur</h3>
+
+<p>
+    <strong>Responsable :</strong>
+    Gabriel Barroso Magno Viana
+</p>
+
+<h4>1.6.1 Modélisation</h4>
+
+<p>
+    Le patron Visiteur permet de séparer les
+    opérations de présentation des informations
+    des entités métier du système.
+</p>
+
+<p>
+    L'interface <code>VisiteurVoyage</code>
+    déclare une opération <code>visiter()</code>
+    pour chacun des trois types concrets de voyage :
+</p>
+
+<ul>
+    <li><code>Vol</code></li>
+    <li><code>TrajetFerroviaire</code></li>
+    <li><code>Croisiere</code></li>
+</ul>
+
+<p>
+    La classe abstraite <code>Voyage</code>
+    déclare la méthode abstraite
+    <code>accepter()</code>.
+</p>
+
+<p>
+    Chaque sous-classe concrète redéfinit cette
+    méthode en appelant la méthode correspondante
+    du visiteur avec <code>visiter(this)</code>.
+</p>
+
+<pre>
+public String accepter(VisiteurVoyage v) {
+    return v.visiter(this);
+}
+</pre>
+
+<p>
+    La variante classique du Visiteur à double
+    dispatch est ainsi utilisée. Le comportement
+    sélectionné dépend du type concret du voyage
+    et du visiteur utilisé.
+</p>
+
+<p>
+    Deux visiteurs concrets ont été définis
+    afin de répondre aux besoins des deux volets
+    du système.
+</p>
+
+<table>
+    <tr>
+        <th>Classe</th>
+        <th>Responsabilité</th>
+    </tr>
+
+    <tr>
+        <td><code>VisiteurAdministratif</code></td>
+        <td>
+            Présenter les informations détaillées
+            des voyages, notamment les sections,
+            les unités réservées, la capacité totale
+            et les prix.
+        </td>
+    </tr>
+
+    <tr>
+        <td><code>VisiteurClient</code></td>
+        <td>
+            Présenter le prix et les disponibilités
+            de la section demandée par le client.
+        </td>
+    </tr>
+
+    <tr>
+        <td><code>VisiteurAffichage</code></td>
+        <td>
+            Centraliser les opérations communes
+            de formatage.
+        </td>
+    </tr>
+</table>
+
+<figure>
+    <img
+        class="diagram"
+        src="Design/images/Patron Visiteur.svg"
+        alt="Diagramme de classes du patron Visiteur">
+
+    <figcaption>
+        Figure 7 – Diagramme de classes du
+        patron Visiteur.
+    </figcaption>
+</figure>
+
+<h4>1.6.2 Diagramme de séquence</h4>
+
+<p>
+    Le diagramme de séquence illustre le
+    fonctionnement du patron Visiteur dans
+    le scénario de consultation des voyages
+    disponibles.
+</p>
+
+<p>
+    Le client transmet ses critères de recherche
+    au <code>ControleurClient</code> par
+    l'intermédiaire de l'opération
+    <code>verifierVoyages()</code>.
+</p>
+
+<p>
+    Le contrôleur interroge ensuite le
+    <code>CatalogueVoyages</code> afin d'obtenir
+    les voyages correspondant aux critères.
+</p>
+
+<p>
+    Une instance de <code>VisiteurClient</code>
+    est créée avec le type de section demandé.
+</p>
+
+<p>
+    Pour chaque voyage retenu, le contrôleur
+    appelle la méthode <code>accepter()</code>
+    en transmettant le visiteur.
+</p>
+
+<p>
+    Dans le scénario illustré, le voyage est
+    un vol. La classe <code>Vol</code>
+    appelle alors <code>visiter(this)</code>
+    sur le visiteur.
+</p>
+
+<p>
+    Le visiteur retourne une chaîne de caractères
+    contenant les informations destinées
+    au client.
+</p>
+
+<p>
+    Les résultats obtenus sont ensuite regroupés
+    afin de constituer la liste des voyages
+    à présenter.
+</p>
+
+<figure>
+    <img
+        class="diagram"
+        src="Design/images/DS - Patron Visiteur.svg"
+        alt="Diagramme de séquence du patron Visiteur">
+
+    <figcaption>
+        Figure 8 – Diagramme de séquence du
+        patron Visiteur.
+    </figcaption>
+</figure>
+
+<h4>1.6.3 Justification</h4>
+
+<p>
+    Le patron Visiteur permet d'introduire
+    de nouveaux comportements de présentation
+    sans modifier les classes concrètes de voyage
+    à chaque nouvelle opération.
+</p>
+
+<p>
+    Il favorise le principe de responsabilité
+    unique (SRP), puisque les entités métier
+    ne prennent pas directement en charge
+    les différents formats d'affichage.
+</p>
+
+<p>
+    Il favorise également le principe ouvert-fermé
+    (OCP) pour l'ajout de nouveaux visiteurs.
+</p>
+
+<p>
+    Toutefois, l'ajout d'un nouveau type de voyage
+    nécessiterait une modification de l'interface
+    <code>VisiteurVoyage</code> et de ses
+    réalisations existantes.
+    Ce compromis est accepté dans le contexte
+    des trois modes de transport définis.
+</p>
+
+<p class="small">
+    Le diagramme de séquence présente le comportement
+    prévu. Son intégration complète au contrôleur
+    doit être validée dans le code final.
+</p>
+
+
+<!-- ===================================== -->
+<!-- 2. PATRONS ADDITIONNELS                -->
+<!-- ===================================== -->
+
+<h2>2. Patrons additionnels</h2>
+
+<p>
+    <strong>Responsable :</strong>
+    Gabriel Barroso Magno Viana
+</p>
+
+
+<!-- ===================================== -->
+<!-- 2.1 TEMPLATE METHOD                   -->
+<!-- ===================================== -->
+
+<h3>2.1 Méthode patron – Template Method</h3>
+
+<h4>2.1.1 Modélisation</h4>
+
+<p>
+    Le DM2 décrivait déjà une méthode patron
+    dans <code>Voyage.reserver()</code>.
+    Dans le DM3, ce patron est appliqué
+    explicitement à un autre comportement :
+    le formatage des informations relatives
+    aux voyages.
+</p>
+
+<p>
+    Les visiteurs administratif et client
+    partagent plusieurs opérations communes.
+    Toutefois, les informations présentées
+    concernant les sections sont différentes.
+</p>
+
+<p>
+    Afin d'éviter la duplication du code,
+    la classe abstraite
+    <code>VisiteurAffichage</code>
+    a été introduite.
+</p>
+
+<p>
+    Cette classe réalise l'interface
+    <code>VisiteurVoyage</code> et définit
+    la structure générale de l'algorithme
+    dans la méthode <code>formater()</code>.
+</p>
+
+<p>
+    Cette méthode appelle successivement :
+</p>
+
+<ul>
+    <li>
+        <code>formaterEntete()</code> :
+        formatage des informations communes
+        du voyage.
+    </li>
+
+    <li>
+        <code>formaterSections()</code> :
+        formatage des informations relatives
+        aux sections.
+    </li>
+</ul>
+
+<p>
+    La méthode <code>formaterSections()</code>
+    est abstraite et redéfinie dans les
+    classes <code>VisiteurAdministratif</code>
+    et <code>VisiteurClient</code>.
+</p>
+
+<pre>
+protected final String formater(
+        Voyage v, String parcours) {
+
+    return formaterEntete(v, parcours)
+            + formaterSections(v);
+}
+</pre>
+
+<p>
+    La méthode <code>formater()</code>
+    est déclarée <code>final</code> dans
+    l'implémentation Java afin de conserver
+    la structure générale de l'algorithme.
+</p>
+
+<p>
+    La variante du Template Method par
+    héritage est ainsi retenue.
+</p>
+
+<figure>
+    <img
+        class="diagram"
+        src="Design/images/Patron Template Method.svg"
+        alt="Diagramme de classes du Template Method">
+
+    <figcaption>
+        Figure 9 – Diagramme de classes du
+        patron Template Method.
+    </figcaption>
+</figure>
+
+<h4>2.1.2 Justification</h4>
+
+<p>
+    Le patron Template Method permet de
+    centraliser les opérations communes
+    de présentation.
+</p>
+
+<p>
+    Cette organisation améliore la réutilisabilité
+    du code et limite les duplications entre
+    les visiteurs concrets.
+</p>
+
+<p>
+    Une modification du format commun peut
+    être effectuée dans la classe
+    <code>VisiteurAffichage</code>, tandis
+    que les comportements spécifiques restent
+    définis dans les sous-classes.
+</p>
+
+<p>
+    Ce patron complète le patron Visiteur
+    en favorisant la cohésion des classes
+    responsables de l'affichage.
+</p>
+
+<p>
+    Il introduit toutefois un couplage
+    d'héritage entre les visiteurs concrets
+    et la classe abstraite.
+</p>
+
+
+<!-- ===================================== -->
+<!-- 2.2 ADAPTATEUR                        -->
+<!-- ===================================== -->
+
+<h3>2.2 Patron Adaptateur</h3>
+
+<h4>2.2.1 Modélisation</h4>
+
+<p>
+    Le design du devoir 2 comportait déjà
+    l'interface <code>IServicePaiement</code>
+    et la classe <code>AdaptateurBanque</code>.
+</p>
+
+<p>
+    Dans le devoir 3, ce patron a été complété
+    par l'introduction explicite de la classe
+    <code>ServiceBanqueExterne</code>.
+</p>
+
+<p>
+    La classe <code>AdaptateurBanque</code>
+    réalise l'interface
+    <code>IServicePaiement</code> et possède
+    une référence vers une instance de
+    <code>ServiceBanqueExterne</code>.
+</p>
+
+<table>
+    <tr>
+        <th>Élément</th>
+        <th>Rôle dans le patron</th>
+    </tr>
+
+    <tr>
+        <td><code>IServicePaiement</code></td>
+        <td>Interface cible utilisée par le système.</td>
+    </tr>
+
+    <tr>
+        <td><code>AdaptateurBanque</code></td>
+        <td>
+            Adaptateur chargé de convertir les
+            arguments et de déléguer la transaction.
+        </td>
+    </tr>
+
+    <tr>
+        <td><code>ServiceBanqueExterne</code></td>
+        <td>
+            Objet adapté représentant le service
+            bancaire externe simulé.
+        </td>
+    </tr>
+</table>
+
+<p>
+    Lorsque le système appelle la méthode
+    <code>autoriser()</code>, l'adaptateur
+    convertit le montant exprimé en dollars
+    en un nombre entier de cents.
+</p>
+
+<p>
+    La transaction est ensuite déléguée à
+    la méthode <code>traiterTransaction()</code>
+    du service bancaire externe.
+</p>
+
+<p>
+    Le résultat obtenu est retourné au système
+    par l'intermédiaire de l'adaptateur.
+</p>
+
+<p>
+    La variante retenue est celle de
+    l'adaptateur d'objet, qui repose sur
+    la composition et la délégation plutôt
+    que sur l'héritage.
+</p>
+
+<figure>
+    <img
+        class="diagram"
+        src="Design/images/Patron Adaptateur.svg"
+        alt="Diagramme de classes du patron Adaptateur">
+
+    <figcaption>
+        Figure 10 – Diagramme de classes du
+        patron Adaptateur.
+    </figcaption>
+</figure>
+
+<h4>2.2.2 Justification</h4>
+
+<p>
+    Le patron Adaptateur permet d'isoler
+    les particularités de l'interface du
+    service bancaire externe.
+</p>
+
+<p>
+    Le contrôleur peut dépendre de l'abstraction
+    <code>IServicePaiement</code>, sans connaître
+    directement les opérations du service
+    bancaire concret.
+</p>
+
+<p>
+    Cette organisation favorise le principe
+    d'inversion des dépendances (DIP) ainsi que
+    le principe GRASP des variations protégées.
+</p>
+
+<p>
+    Elle facilite le remplacement du service
+    bancaire sans modifier les composants
+    qui utilisent l'interface de paiement.
+</p>
+
+<p>
+    Dans le cadre de ce devoir, le service
+    bancaire est simulé et aucune transaction
+    réelle n'est effectuée.
+</p>
+
+
+<!-- ===================================== -->
+<!-- 3. DIAGRAMME DE PAQUETS — GABRIEL      -->
+<!-- ===================================== -->
+
+<h2>3. Diagramme de paquets</h2>
+
+<p>
+    <strong>Responsable :</strong>
+    Gabriel Barroso Magno Viana
+</p>
+
+<p>
+    Le diagramme de paquets du devoir 2 a été
+    révisé afin de tenir compte de l'introduction
+    des nouveaux patrons de conception.
+</p>
+
+<p>
+    L'organisation générale du système a été
+    conservée. Les nouvelles classes ont été
+    intégrées aux paquets existants selon
+    leurs responsabilités.
+</p>
+
+<table>
+    <tr>
+        <th>Paquet</th>
+        <th>Responsabilité</th>
+    </tr>
+
+    <tr>
+        <td><code>presentation</code></td>
+        <td>
+            Interfaces utilisateur du client
+            et de l'administrateur.
+        </td>
+    </tr>
+
+    <tr>
+        <td><code>application</code></td>
+        <td>
+            Contrôleurs, services, commandes
+            et visiteurs concrets.
+        </td>
+    </tr>
+
+    <tr>
+        <td><code>catalogue</code></td>
+        <td>
+            Répertoires et gestion du modèle partagé.
+        </td>
+    </tr>
+
+    <tr>
+        <td><code>transport</code></td>
+        <td>
+            Abstractions communes aux modes
+            de transport et interface VisiteurVoyage.
+        </td>
+    </tr>
+
+    <tr>
+        <td><code>aerien</code></td>
+        <td>Entités et opérations du transport aérien.</td>
+    </tr>
+
+    <tr>
+        <td><code>ferroviaire</code></td>
+        <td>Entités et opérations du transport ferroviaire.</td>
+    </tr>
+
+    <tr>
+        <td><code>naval</code></td>
+        <td>Entités et opérations du transport maritime.</td>
+    </tr>
+
+    <tr>
+        <td><code>attribution</code></td>
+        <td>Stratégies de sélection des unités disponibles.</td>
+    </tr>
+
+    <tr>
+        <td><code>reservation</code></td>
+        <td>Gestion des réservations et abstractions associées.</td>
+    </tr>
+
+    <tr>
+        <td><code>paiement</code></td>
+        <td>Interface et informations relatives au paiement.</td>
+    </tr>
+
+    <tr>
+        <td><code>infrastructure</code></td>
+        <td>
+            Adaptateur bancaire et service
+            bancaire externe simulé.
+        </td>
+    </tr>
+
+    <tr>
+        <td><code>commun</code></td>
+        <td>Types et éléments partagés.</td>
+    </tr>
+
+    <tr>
+        <td><code>configuration</code></td>
+        <td>Assemblage des composants du système.</td>
+    </tr>
+</table>
+
+<h3>3.1 Intégration des nouveaux patrons</h3>
+
+<table>
+    <tr>
+        <th>Paquet</th>
+        <th>Principales classes ajoutées ou modifiées</th>
+        <th>Patron</th>
+    </tr>
+
+    <tr>
+        <td>application</td>
+        <td>
+            VisiteurAdministratif,
+            VisiteurClient,
+            VisiteurAffichage
+        </td>
+        <td>Visiteur et Template Method</td>
+    </tr>
+
+    <tr>
+        <td>transport</td>
+        <td>VisiteurVoyage, Voyage</td>
+        <td>Visiteur</td>
+    </tr>
+
+    <tr>
+        <td>aerien</td>
+        <td>Vol</td>
+        <td>Visiteur</td>
+    </tr>
+
+    <tr>
+        <td>ferroviaire</td>
+        <td>TrajetFerroviaire</td>
+        <td>Visiteur</td>
+    </tr>
+
+    <tr>
+        <td>naval</td>
+        <td>Croisiere</td>
+        <td>Visiteur</td>
+    </tr>
+
+    <tr>
+        <td>infrastructure</td>
+        <td>AdaptateurBanque, ServiceBanqueExterne</td>
+        <td>Adaptateur</td>
+    </tr>
+
+    <tr>
+        <td>catalogue</td>
+        <td>Sujet, Observateur, ModeleSysteme</td>
+        <td>Observateur (et receveur du patron Commande)</td>
+    </tr>
+
+    <tr>
+        <td>presentation</td>
+        <td>InterfaceAdmin, InterfaceClient</td>
+        <td>Observateur</td>
+    </tr>
+
+    <tr>
+        <td>application</td>
+        <td>
+            Commande, GestionnaireCommandes,
+            AjouterVoyage, RetirerVoyage, ModifierPrix,
+            ControleurAdmin
+        </td>
+        <td>Commande</td>
+    </tr>
+</table>
+
+<h3>3.2 Dépendances entre les paquets</h3>
+
+<p>
+    L'introduction du patron Visiteur nécessite
+    de nouvelles dépendances entre les paquets.
+</p>
+
+<p>
+    L'interface <code>VisiteurVoyage</code>,
+    située dans le paquet <code>transport</code>,
+    utilise les types concrets définis dans
+    les paquets <code>aerien</code>,
+    <code>ferroviaire</code> et <code>naval</code>.
+</p>
+
+<p>
+    Les visiteurs concrets situés dans le paquet
+    <code>application</code> dépendent également
+    de ces trois modes de transport.
+</p>
+
+<p>
+    Le diagramme de paquets a donc été actualisé
+    afin de représenter ces nouvelles relations
+    ainsi que les dépendances associées
+    aux autres modifications du système.
+</p>
+
+<figure>
+    <img
+        class="diagram"
+        src="Design/images/Diagramme de paquets.jpg"
+        alt="Diagramme de paquets du devoir 3">
+
+    <figcaption>
+        Figure 11 – Diagramme de paquets révisé
+        pour le devoir maison 3.
+    </figcaption>
+</figure>
+
+<h3>3.3 Limites du design</h3>
+
+<p>
+    Les classes concrètes des trois modes
+    de transport dépendent du paquet
+    <code>transport</code> par héritage.
+</p>
+
+<p>
+    L'introduction de l'interface
+    <code>VisiteurVoyage</code> dans ce même
+    paquet crée des dépendances réciproques.
+</p>
+
+<p>
+    Cette organisation constitue une limite
+    du design au regard du principe des
+    dépendances acycliques (ADP).
+</p>
+
+<p>
+    Bien que ces cycles n'empêchent pas
+    la compilation du programme Java,
+    ils réduisent l'indépendance de certains
+    modules.
+</p>
+
+<p>
+    Une amélioration ultérieure pourrait
+    consister à regrouper les éléments
+    mutuellement dépendants ou à revoir
+    les abstractions utilisées par les visiteurs.
+</p>
+
+
+<!-- ===================================== -->
+<!-- 4. QUALITÉ DU DESIGN                  -->
+<!-- ===================================== -->
+
+<h2>4. Discussion et justification de la qualité du design</h2>
+
+<p>
+    L'introduction des patrons de conception
+    permet d'améliorer certains aspects du
+    design logiciel du devoir 2.
+</p>
+
+<p>
+    Les améliorations concernent notamment
+    la séparation des responsabilités,
+    la réutilisabilité, la cohésion et
+    la maintenabilité des composants.
+</p>
+
+<h3>4.1 Couplage et cohésion</h3>
+
+<table>
+    <tr>
+        <th>Patron</th>
+        <th>Amélioration apportée</th>
+        <th>Limite</th>
+    </tr>
+
+    <tr>
+        <td>Visiteur</td>
+        <td>
+            Séparation des entités métier
+            et des opérations de présentation.
+        </td>
+        <td>
+            Dépendance envers les types concrets
+            de voyage.
+        </td>
+    </tr>
+
+    <tr>
+        <td>Template Method</td>
+        <td>
+            Centralisation de l'algorithme commun
+            et réduction de la duplication du code.
+        </td>
+        <td>Couplage d'héritage.</td>
+    </tr>
+
+    <tr>
+        <td>Adaptateur</td>
+        <td>
+            Isolation des opérations propres
+            au service bancaire externe.
+        </td>
+        <td>
+            Dépendance locale de l'adaptateur
+            envers le service concret.
+        </td>
+    </tr>
+
+    <tr>
+        <td>Observateur</td>
+        <td>
+            Notification des vues sans dépendance
+            directe entre celles-ci.
+        </td>
+        <td>
+            Gestion des abonnements et des notifications.
+        </td>
+    </tr>
+
+    <tr>
+        <td>Commande</td>
+        <td>
+            Encapsulation des opérations
+            administratives et de leur annulation.
+        </td>
+        <td>
+            Conservation de l'état nécessaire
+            à l'annulation.
+        </td>
+    </tr>
+</table>
+
+<h3>4.2 Principes de conception de classes</h3>
+
+<h4>Principe de responsabilité unique (SRP)</h4>
+
+<p>
+    Le patron Visiteur permet de séparer
+    les responsabilités métier des responsabilités
+    de présentation.
+</p>
+
+<p>
+    Les classes <code>Vol</code>,
+    <code>TrajetFerroviaire</code> et
+    <code>Croisiere</code> représentent
+    les voyages, tandis que les visiteurs
+    prennent en charge les différents
+    formats d'affichage.
+</p>
+
+<p>
+    Dans le patron Commande, chaque commande concrète
+    n'a qu'une raison de changer : une opération et
+    son annulation. <code>GestionnaireCommandes</code>
+    ne s'occupe que de l'historique, et
+    <code>ControleurAdmin</code> n'a plus à contenir
+    la logique de chaque opération.
+    Dans le patron Observateur, <code>Sujet</code> ne gère
+    que les abonnements ; <code>ModeleSysteme</code> gère
+    les données et déclenche la notification.
+</p>
+
+<h4>Principe ouvert-fermé (OCP)</h4>
+
+<p>
+    Il est possible d'introduire de nouveaux
+    formats de présentation par l'ajout
+    de nouveaux visiteurs, sans modifier
+    les classes concrètes de voyage.
+</p>
+
+<p>
+    Toutefois, l'ajout d'un nouveau type
+    de voyage nécessite une modification
+    de l'interface de visite et de ses
+    réalisations.
+</p>
+
+<p>
+    Une nouvelle opération d'administration
+    (par exemple modifier un voyage) s'ajoute par une
+    nouvelle classe de commande, sans modifier
+    <code>GestionnaireCommandes</code>.
+    Une nouvelle vue (par exemple un tableau de statistiques)
+    s'ajoute en réalisant <code>Observateur</code>,
+    sans modifier <code>ModeleSysteme</code>.
+</p>
+
+<h4>Principe d'inversion des dépendances (DIP)</h4>
+
+<p>
+    Le patron Adaptateur permet au contrôleur
+    de dépendre de l'interface
+    <code>IServicePaiement</code> plutôt
+    que directement d'un service bancaire concret.
+</p>
+
+<p>
+    Les particularités de l'API externe
+    sont isolées dans la classe
+    <code>AdaptateurBanque</code>.
+</p>
+
+<p>
+    <code>ModeleSysteme</code> ne dépend que de l'interface
+    <code>Observateur</code>, jamais des classes d'interface
+    concrètes. <code>GestionnaireCommandes</code> ne dépend
+    que de l'interface <code>Commande</code> : il ignore
+    les commandes concrètes et le modèle.
+</p>
+
+<h4>Réutilisation par composition (CRP)</h4>
+
+<p>
+    L'Adaptateur repose sur la composition
+    et la délégation.
+</p>
+
+<p>
+    L'adaptateur utilise une instance du
+    service bancaire externe plutôt que
+    d'hériter de cette classe.
+</p>
+
+<p>
+    Cette approche permet d'isoler le
+    comportement du service externe.
+</p>
+
+<h3>4.3 Principes GRASP</h3>
+
+<ul>
+    <li>
+        <strong>Polymorphisme :</strong>
+        les méthodes <code>accepter()</code>
+        et <code>visiter()</code> permettent
+        de sélectionner le comportement
+        selon le type concret du voyage
+        et du visiteur.
+    </li>
+
+    <li>
+        <strong>Indirection :</strong>
+        l'adaptateur constitue un intermédiaire
+        entre le système de réservation
+        et le service bancaire externe.
+    </li>
+
+    <li>
+        <strong>Variations protégées :</strong>
+        l'interface <code>IServicePaiement</code>
+        protège les composants du système
+        contre les modifications de l'interface
+        bancaire externe.
+    </li>
+
+    <li>
+        <strong>Forte cohésion :</strong>
+        les opérations communes de présentation
+        sont regroupées dans la classe
+        <code>VisiteurAffichage</code>.
+    </li>
+
+    <li>
+        <strong>Faible couplage :</strong>
+        les différents composants communiquent
+        par des interfaces lorsque cela
+        est possible.
+    </li>
+    <li>
+        <strong>Contrôleur et Créateur :</strong>
+        <code>ControleurAdmin</code> reçoit les opérations
+        de l'administrateur et crée les commandes, dont il
+        possède les données.
+    </li>
+
+    <li>
+        <strong>Expert :</strong> <code>ModeleSysteme</code>
+        détient les données qu'il modifie et sait
+        quand son état a changé.
+    </li>
+
+    <li>
+        <strong>Indirection et variations protégées :</strong>
+        les interfaces <code>Observateur</code> et
+        <code>Commande</code> isolent les points de variation
+        (nouvelles vues, nouvelles opérations).
+    </li>
+
+</ul>
+
+<h3>4.4 Principes de conception de paquets</h3>
+
+<h4>Principe des dépendances acycliques (ADP)</h4>
+
+<p>
+    Le graphe des dépendances du DM2
+    avait été conçu pour être acyclique.
+</p>
+
+<p>
+    L'introduction du patron Visiteur
+    modifie cette propriété, puisque le
+    paquet <code>transport</code> dépend
+    désormais des paquets représentant
+    les trois modes concrets de transport.
+</p>
+
+<p>
+    Ces derniers dépendent également
+    de <code>transport</code>.
+</p>
+
+<p>
+    Cette situation constitue une limite
+    architecturale du design actuel.
+</p>
+
+<p>
+    Le patron Observateur, en revanche, ne crée pas
+    de cycle : <code>presentation</code> dépend de
+    <code>catalogue</code> (interface <code>Observateur</code>
+    et <code>ModeleSysteme</code>), mais <code>catalogue</code>
+    ne dépend jamais de <code>presentation</code>.
+    Sans ce patron, le modèle aurait dû appeler
+    directement les interfaces pour les mettre à jour,
+    ce qui aurait créé un cycle entre ces deux paquets.
+</p>
+
+<h4>Principes SDP et SAP</h4>
+
+<p>
+    Les nouvelles dépendances du paquet
+    <code>transport</code> vers les paquets
+    concrets doivent également être prises
+    en considération dans l'analyse de la
+    stabilité et de l'abstraction des paquets.
+</p>
+
+<p>
+    Une nouvelle mesure de l'instabilité
+    et de l'abstraction serait nécessaire
+    afin de quantifier les effets de ces
+    modifications.
+</p>
+
+<h3>4.5 Réutilisabilité et maintenabilité</h3>
+
+<p>
+    Le patron Template Method permet de
+    réutiliser les étapes communes du
+    formatage entre plusieurs visiteurs.
+</p>
+
+<p>
+    Le patron Visiteur facilite l'évolution
+    des comportements de présentation.
+</p>
+
+<p>
+    Le patron Adaptateur permet de conserver
+    un contrat de paiement stable lorsque
+    l'interface du service externe évolue.
+</p>
+
+<p>
+    Ces patrons améliorent qualitativement
+    la maintenabilité du système.
+</p>
+
+<p>
+    Toutefois, les visiteurs restent liés
+    aux types concrets du domaine du transport,
+    ce qui limite leur réutilisation dans
+    d'autres domaines d'application.
+</p>
+
+<p>
+    Les patrons Observateur et Commande ont aussi
+    des coûts. En variante pull, chaque observateur
+    garde une référence vers <code>ModeleSysteme</code>
+    pour le relire, et chaque changement réveille tous
+    les observateurs, même ceux qu'il ne concerne pas ;
+    à la taille du système, ce coût est négligeable.
+    <code>ModeleSysteme</code> regroupe voyages, terminaux,
+    compagnies et réservations : son rôle de sujet unique
+    et de receveur le rend volumineux, et il pourrait
+    être scindé en répertoires qui se notifient
+    eux-mêmes. Enfin, l'historique des commandes n'est
+    pas borné, et seules les opérations de
+    l'administrateur s'annulent : annuler une réservation
+    exigerait de rembourser le paiement.
+</p>
+
+<p class="small">
+    L'analyse présentée est qualitative.
+    Les mesures quantitatives du couplage,
+    du fardeau et du graphe Instabilité-Abstraction
+    calculées dans le DM2 ne sont pas
+    réutilisées comme des résultats du DM3.
+</p>
+
+<div class="todo">
+    Compléter collectivement cette discussion
+    avec les justifications relatives aux
+    patrons Fabrique, Singleton et Stratégie,
+    ainsi que les éventuelles mesures réalisées
+    sur le design final.
+</div>
+
+
+<!-- ===================================== -->
+<!-- 5. IMPLÉMENTATION JAVA                -->
+<!-- ===================================== -->
+
+<h2>5. Génération et implémentation Java</h2>
+
+<h3>5.1 Génération du code</h3>
+
+<p>
+    Le code Java a été généré à partir du
+    design logiciel réalisé dans Visual Paradigm.
+</p>
+
+<p>
+    L'outil Instant Generator a été utilisé
+    afin de générer les classes, les interfaces
+    et les signatures des méthodes définies
+    dans le modèle UML.
+</p>
+
+<p>
+    Les méthodes ont ensuite été complétées
+    et plusieurs corrections ont été apportées
+    afin de permettre la compilation.
+</p>
+
+<h3>5.2 Implémentation des patrons</h3>
+
+<p>
+    Les principales modifications relatives
+    aux patrons Visiteur, Template Method
+    et Adaptateur sont les suivantes :
+</p>
+
+<ul>
+    <li>
+        Implémentation des méthodes
+        <code>visiter()</code> dans les
+        visiteurs concrets.
+    </li>
+
+    <li>
+        Implémentation des méthodes
+        <code>accepter()</code> dans les
+        classes concrètes de voyage.
+    </li>
+
+    <li>
+        Implémentation de l'algorithme commun
+        de formatage dans
+        <code>VisiteurAffichage</code>.
+    </li>
+
+    <li>
+        Implémentation des comportements
+        de présentation propres au client
+        et à l'administrateur.
+    </li>
+
+    <li>
+        Implémentation de la conversion
+        monétaire dans
+        <code>AdaptateurBanque</code>.
+    </li>
+
+    <li>
+        Simulation du service bancaire
+        externe dans
+        <code>ServiceBanqueExterne</code>.
+    </li>
+</ul>
+
+<p>
+    Pour les patrons Observateur et Commande :
+</p>
+
+<ul>
+    <li>
+        <code>Sujet</code> : liste des observateurs,
+        <code>attacher()</code>, <code>detacher()</code> et
+        <code>notifier()</code>, qui parcourt une copie de la
+        liste pour qu'un observateur puisse se détacher
+        pendant la notification.
+    </li>
+
+    <li>
+        <code>ModeleSysteme</code> : délègue aux catalogues et
+        au registre, garde les prix assignés par voyage et
+        par section, et appelle <code>notifier()</code> après
+        chaque changement.
+    </li>
+
+    <li>
+        <code>InterfaceAdmin</code> et <code>InterfaceClient</code> :
+        s'attachent au modèle à leur création ;
+        <code>mettreAJour()</code> relit le modèle puis
+        appelle <code>rafraichir()</code>.
+    </li>
+
+    <li>
+        <code>AjouterVoyage</code>, <code>RetirerVoyage</code>,
+        <code>ModifierPrix</code> : <code>executer()</code> appelle
+        le modèle, <code>annuler()</code> fait l'opération inverse
+        avec l'état gardé à l'exécution.
+    </li>
+
+    <li>
+        <code>GestionnaireCommandes</code> : historique dans une
+        <code>Stack&lt;Commande&gt;</code> ; <code>annuler()</code>
+        retourne <code>false</code> si l'historique est vide.
+    </li>
+
+    <li>
+        <code>ControleurAdmin</code> : <code>ajouterVoyage()</code>,
+        <code>retirerVoyage()</code>, <code>modifierPrix()</code>
+        et <code>annuler()</code> passent par le gestionnaire
+        de commandes.
+    </li>
+</ul>
+
+<h3>5.3 Corrections apportées au code généré</h3>
+
+<p>
+    Plusieurs problèmes ont été identifiés
+    après la génération automatique du
+    code Java.
+</p>
+
+<table>
+    <tr>
+        <th>Problème</th>
+        <th>Correction</th>
+    </tr>
+
+    <tr>
+        <td>Imports manquants</td>
+        <td>
+            Ajout des imports nécessaires
+            aux références entre les classes.
+        </td>
+    </tr>
+
+    <tr>
+        <td>Énumérations incomplètes</td>
+        <td>
+            Restauration des valeurs des
+            énumérations utilisées dans le
+            design du DM2.
+        </td>
+    </tr>
+
+    <tr>
+        <td>Type DateHeure absent</td>
+        <td>
+            Création d'une classe auxiliaire
+            encapsulant LocalDateTime.
+        </td>
+    </tr>
+
+    <tr>
+        <td>Références entre classes</td>
+        <td>
+            Correction des références et
+            des incohérences de noms.
+        </td>
+    </tr>
+
+    <tr>
+        <td>Méthodes non implémentées</td>
+        <td>
+            Implémentation initiale des
+            méthodes nécessaires aux trois
+            patrons concernés.
+        </td>
+    </tr>
+
+    <tr>
+        <td>Observateur et Commande générés comme classes</td>
+        <td>
+            Transformés en interfaces, comme dans
+            les diagrammes de classes.
+        </td>
+    </tr>
+
+    <tr>
+        <td>Paramètres de ModeleSysteme générés en Object</td>
+        <td>
+            Typage des paramètres (numéro de voyage,
+            section, prix, type de section, priorité).
+        </td>
+    </tr>
+
+    <tr>
+        <td>État nécessaire à l'annulation</td>
+        <td>
+            <code>retirerVoyage()</code> retourne le voyage retiré
+            et <code>modifierPrix()</code> retourne l'ancien prix,
+            pour que la commande puisse les remettre.
+        </td>
+    </tr>
+
+    <tr>
+        <td>Association vers le gestionnaire sans nom</td>
+        <td>
+            L'attribut <code>unnamed_GestionnaireCommandes_</code>
+            de <code>ControleurAdmin</code> est renommé
+            <code>gestionnaire</code>.
+        </td>
+    </tr>
+</table>
+
+<h3>5.4 Validation de la compilation</h3>
+
+<p>
+    La compilation de la version locale
+    du code Java a été effectuée à l'aide
+    du compilateur <code>javac</code>.
+</p>
+
+<p>
+    Les commandes suivantes ont été utilisées
+    dans le terminal PowerShell depuis
+    la racine du dépôt :
+</p>
+
+<pre>
+$sources = Get-ChildItem .\devoir3\Code_complet -Recurse -Filter *.java |
+    ForEach-Object { $_.FullName }
+
+javac -encoding UTF-8 -d .\devoir3\classes $sources
+
+$LASTEXITCODE
+</pre>
+
+<div class="note">
+    <strong>Résultat de la compilation :</strong>
+
+    <p>
+        Le processus de compilation s'est terminé
+        sans erreur, avec un code de retour égal à 0.
+    </p>
+
+    <p>
+        La compilation a été effectuée deux fois
+        avec le même résultat.
+    </p>
+</div>
+
+<p>
+    Cette validation confirme que la version
+    locale du code était compilable à cette
+    étape du développement.
+</p>
+
+<p>
+    La compilation ne garantit cependant pas
+    à elle seule le fonctionnement complet
+    du système.
+</p>
+
+<h3>5.5 Tests fonctionnels et limitations</h3>
+
+<p>
+    La validation finale doit notamment
+    porter sur les éléments suivants :
+</p>
+
+<ul>
+    <li>
+        Recherche et consultation des voyages.
+    </li>
+
+    <li>
+        Formatage des informations dans
+        les deux volets.
+    </li>
+
+    <li>
+        Attribution et réservation des unités.
+    </li>
+
+    <li>
+        Paiement et expiration des réservations.
+    </li>
+
+    <li>
+        Notification des observateurs.
+    </li>
+
+    <li>
+        Exécution et annulation des commandes.
+    </li>
+
+    <li>
+        Initialisation d'au moins trois voyages
+        pour chacun des trois modes de transport.
+    </li>
+
+    <li>
+        Cohérence entre le modèle UML
+        et l'implémentation Java.
+    </li>
+</ul>
+
+<p>
+    Certaines méthodes métier restent à
+    compléter ou à valider dans la version
+    finale intégrée.
+</p>
+
+<p>
+    La synchronisation de la classe
+    <code>DateHeure</code> et des méthodes
+    auxiliaires ajoutées dans le code Java
+    doit également être vérifiée dans
+    le modèle Visual Paradigm.
+</p>
+
+<p>
+    <strong>Observateur et Commande.</strong>
+    La classe <code>test.TestAdministration</code> vérifie
+    ces deux patrons sans dépendre des parties encore
+    en cours : le catalogue de voyages et les voyages y sont
+    remplacés par des doublures simples. Le scénario ajoute
+    deux voyages, modifie un prix, retire un voyage, puis
+    annule ces quatre opérations une à une. Il vérifie
+    l'état du modèle après chaque étape, le nombre de
+    notifications reçues par deux observateurs, la relecture
+    du modèle par l'observateur (variante pull), le refus
+    d'annuler quand l'historique est vide, et l'arrêt des
+    notifications après <code>detacher()</code>.
+    Les dix vérifications réussissent.
+</p>
+
+<pre>
+java -cp classes test.TestAdministration
+</pre>
+
+<p>
+    <code>ModeleSysteme.getVoyages()</code> appelle
+    <code>CatalogueVoyages.rechercher(null)</code> :
+    un critère nul doit signifier « aucun filtre »
+    dans l'implémentation du catalogue.
+    <code>ModeleSysteme.reserver()</code> dépend de
+    <code>Voyage.reserver()</code> (patron Stratégie).
+</p>
+
+<div class="todo">
+    Compléter cette section avec les résultats
+    des tests fonctionnels effectués sur
+    la version finale du système.
+</div>
+
+<p class="fichier">
+    Sources Java :
+    <a href="Code/">Code/</a>
+</p>
+
+<p class="fichier">
+    Instructions d'utilisation :
+    <a href="readme.txt">readme.txt</a>
+</p>
+
+
+<!-- ===================================== -->
+<!-- 6. DIAGRAMMES COMPLÉMENTAIRES         -->
+<!-- ===================================== -->
+
+<h2>6. Diagrammes de séquence complémentaires</h2>
+
+<p>
+    Les diagrammes de séquence généraux
+    du système sont présentés ci-dessous.
+    Leur cohérence avec les nouveaux
+    patrons doit être vérifiée dans le
+    modèle final.
+</p>
+
+<h3>6.1 Vérifier les voyages</h3>
+
+<figure>
+    <img
+        class="diagram"
+        src="Design/images/DS - Verifier les voyages.svg"
+        alt="Diagramme de séquence Vérifier les voyages">
+
+    <figcaption>
+        Figure 12 – Vérifier les voyages.
+    </figcaption>
+</figure>
+
+<h3>6.2 Réserver une unité</h3>
+
+<figure>
+    <img
+        class="diagram"
+        src="Design/images/DS - Reserver une unite.svg"
+        alt="Diagramme de séquence Réserver une unité">
+
+    <figcaption>
+        Figure 13 – Réserver une unité.
+    </figcaption>
+</figure>
+
+<h3>6.3 Payer une réservation</h3>
+
+<figure>
+    <img
+        class="diagram"
+        src="Design/images/DS - Payer une reservation.svg"
+        alt="Diagramme de séquence Payer une réservation">
+
+    <figcaption>
+        Figure 14 – Payer une réservation.
+    </figcaption>
+</figure>
+
+
+
+<!-- ===================================== -->
+<!-- DISTRIBUTION DES TÂCHES               -->
+<!-- ===================================== -->
+
+<h2>Distribution des tâches</h2>
+
+<p>
+    Le travail a été réparti entre les trois membres
+    de l'équipe selon les responsabilités associées
+    aux différents patrons de conception, à leur
+    modélisation et à leur implémentation Java.
+</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Tâche</th>
+            <th>Poids</th>
+            <th>Membre 1<br>Jad</th>
+            <th>Membre 2<br>Toky</th>
+            <th>Membre 3<br>Gabriel</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr>
+            <td>Patron Fabrique : diagrammes de classe et de séquence</td>
+            <td>11 %</td>
+            <td>11 %</td>
+            <td>—</td>
+            <td>—</td>
+        </tr>
+
+        <tr>
+            <td>Patron Singleton : diagramme de classe</td>
+            <td>2 %</td>
+            <td>2 %</td>
+            <td>—</td>
+            <td>—</td>
+        </tr>
+
+        <tr>
+            <td>Patron Stratégie : diagrammes de classe et de séquence</td>
+            <td>8 %</td>
+            <td>8 %</td>
+            <td>—</td>
+            <td>—</td>
+        </tr>
+
+        <tr>
+            <td>Patron Observateur : diagrammes de classe et de séquence</td>
+            <td>11 %</td>
+            <td>—</td>
+            <td>11 %</td>
+            <td>—</td>
+        </tr>
+
+        <tr>
+            <td>Patron Commande : diagrammes de classe et de séquence</td>
+            <td>12 %</td>
+            <td>—</td>
+            <td>12 %</td>
+            <td>—</td>
+        </tr>
+
+        <tr>
+            <td>Patron Visiteur : diagrammes de classe et de séquence</td>
+            <td>13 %</td>
+            <td>—</td>
+            <td>—</td>
+            <td>13 %</td>
+        </tr>
+
+        <tr>
+            <td>Deux patrons additionnels : Adaptateur et Template Method</td>
+            <td>8 %</td>
+            <td>—</td>
+            <td>—</td>
+            <td>8 %</td>
+        </tr>
+
+        <tr>
+            <td>Diagramme de paquets</td>
+            <td>5 %</td>
+            <td>—</td>
+            <td>—</td>
+            <td>5 %</td>
+        </tr>
+
+        <tr>
+            <td>Discussion et justification de la qualité du design</td>
+            <td>15 %</td>
+            <td>5 %</td>
+            <td>5 %</td>
+            <td>5 %</td>
+        </tr>
+
+        <tr>
+            <td>Génération du code et implémentation Java</td>
+            <td>15 %</td>
+            <td>7 %</td>
+            <td>5 %</td>
+            <td>3 %</td>
+        </tr>
+
+        <tr>
+            <th>Total</th>
+            <th>100 %</th>
+            <th>33 %</th>
+            <th>33 %</th>
+            <th>34 %</th>
+        </tr>
+    </tbody>
+</table>
+
+<p class="small">
+    Les pourcentages correspondent à la répartition
+    initiale des tâches selon leur poids dans le
+    barème du devoir.
+</p>
+
+
+<!-- ===================================== -->
+<!-- CONTRIBUTIONS INDIVIDUELLES           -->
+<!-- ===================================== -->
+
+<h2>Contributions individuelles</h2>
+
+<h3>Membre 1 – Jad Idrissi (33 %)</h3>
+
+<p>
+    <strong>Création des entités et réservation</strong>
+</p>
+
+<ul>
+    <li>
+        Patron Fabrique : diagrammes de classe
+        et de séquence (11 %).
+    </li>
+
+    <li>
+        Patron Singleton : diagramme de classe (2 %).
+    </li>
+
+    <li>
+        Patron Stratégie : diagrammes de classe
+        et de séquence (8 %).
+    </li>
+
+    <li>
+        Discussion et justification de la
+        qualité du design (5 %).
+    </li>
+
+    <li>
+        Génération du code, implémentation Java
+        et initialisation des données (7 %).
+    </li>
+</ul>
+
+
+<h3>Membre 2 – Toky Erick Rabenantoandro (33 %)</h3>
+
+<p>
+    <strong>Administration et synchronisation</strong>
+</p>
+
+<ul>
+    <li>
+        Patron Observateur : diagrammes de classe
+        et de séquence (11 %).
+    </li>
+
+    <li>
+        Patron Commande : diagrammes de classe
+        et de séquence (12 %).
+    </li>
+
+    <li>
+        Discussion et justification de la
+        qualité du design (5 %).
+    </li>
+
+    <li>
+        Génération du code, implémentation Java
+        et gestion des opérations administratives,
+        incluant leur annulation (5 %).
+    </li>
+</ul>
+
+
+<h4>Travaux réalisés</h4>
+
+<p>
+    Modélisation du patron Observateur (variante pull,
+    notification déclenchée par le sujet) et du patron
+    Commande (annulation multiple par une pile
+    d'historique), avec leurs diagrammes de classes
+    et de séquence, et leur intégration dans le projet
+    Visual Paradigm commun.
+</p>
+
+<p>
+    Implémentation Java des classes de ces deux patrons
+    et des opérations de l'administrateur avec leur
+    annulation, et écriture du test
+    <code>TestAdministration</code>.
+</p>
+
+<p>
+    Rédaction des justifications relatives à ces deux
+    patrons dans la discussion sur la qualité du design.
+</p>
+
+<h3>Membre 3 – Gabriel Barroso Magno Viana (34 %)</h3>
+
+<p>
+    <strong>Affichage et architecture générale</strong>
+</p>
+
+<ul>
+    <li>
+        Patron Visiteur : diagrammes de classe
+        et de séquence (13 %).
+    </li>
+
+    <li>
+        Deux patrons de conception additionnels :
+        Adaptateur et Template Method (8 %).
+    </li>
+
+    <li>
+        Diagramme de paquets (5 %).
+    </li>
+
+    <li>
+        Discussion et justification de la
+        qualité du design (5 %).
+    </li>
+
+    <li>
+        Génération du code et implémentation
+        Java (3 %).
+    </li>
+</ul>
+
+<h4>Travaux réalisés</h4>
+
+<p>
+    Modélisation du patron Visiteur à double dispatch,
+    permettant de séparer les opérations d'affichage
+    des entités métier du système.
+</p>
+
+<p>
+    Introduction du patron Template Method pour
+    centraliser les opérations communes de formatage
+    et spécialisation des comportements dans les
+    visiteurs administratif et client.
+</p>
+
+<p>
+    Développement du patron Adaptateur afin
+    d'isoler le service bancaire externe et
+    d'assurer la conversion des montants
+    monétaires.
+</p>
+
+<p>
+    Révision du diagramme de paquets et ajout
+    des dépendances introduites par les
+    nouveaux patrons de conception.
+</p>
+
+<p>
+    Génération de l'ensemble du code Java à
+    partir du modèle Visual Paradigm,
+    implémentation initiale des méthodes
+    associées aux trois patrons et correction
+    des erreurs de compilation.
+</p>
+
+<p>
+    Validation de la compilation du code Java,
+    qui s'est terminée sans erreur.
+</p>
+
+<p>
+    Préparation de la structure générale du
+    rapport, intégration des diagrammes et
+    rédaction des justifications relatives
+    aux patrons attribués et à la qualité
+    du design.
+</p>
+
+
+<!-- ===================================== -->
+<!-- TÂCHES COMMUNES                       -->
+<!-- ===================================== -->
+
+<h3>Tâches communes</h3>
+
+<ul>
+    <li>
+        Définition initiale des interfaces
+        et de l'architecture commune.
+    </li>
+
+    <li>
+        Intégration des différentes parties
+        du système.
+    </li>
+
+    <li>
+        Vérification de la cohérence entre
+        les diagrammes UML et le code Java.
+    </li>
+
+    <li>
+        Tests fonctionnels et validation
+        de la compilation.
+    </li>
+
+    <li>
+        Révision du rapport final et
+        validation de la remise.
+    </li>
+</ul>
+
+<p>
+    Chaque membre est responsable de la
+    modélisation UML, de l'implémentation Java,
+    des tests et de la rédaction du rapport
+    concernant les patrons qui lui sont attribués.
+</p>
+
+<p>
+    Le développement et l'intégration des
+    différentes contributions sont effectués
+    à l'aide du dépôt GitHub commun, permettant
+    le suivi des modifications et la gestion
+    des versions du projet.
+</p>
+
+
+<!-- ===================================== -->
+<!-- CONCLUSION                            -->
+<!-- ===================================== -->
+
+<h2>Conclusion</h2>
+
+<p>
+    Le devoir maison 3 a permis de poursuivre
+    l'évolution du design logiciel développé
+    dans les devoirs précédents en introduisant
+    et en explicitant plusieurs patrons
+    de conception.
+</p>
+
+<p>
+    Les patrons Visiteur, Template Method
+    et Adaptateur contribuent notamment
+    à la séparation des responsabilités,
+    à la réutilisation du code et à
+    l'isolation du service bancaire externe.
+</p>
+
+<p>
+    La mise à jour du diagramme de paquets
+    permet de représenter les nouvelles
+    dépendances du système, tout en identifiant
+    certaines limites architecturales,
+    notamment les dépendances circulaires
+    introduites par le patron Visiteur.
+</p>
+
+<p>
+    La génération du code Java et la correction
+    des erreurs ont permis d'obtenir une
+    version locale compilable du système.
+    La validation fonctionnelle de la version
+    intégrée reste nécessaire afin de confirmer
+    le respect de l'ensemble des exigences.
+</p>
+
+<div class="footer">
+    IFT 3911 – Automne 2026 – Devoir maison 3
+</div>
+
+</div>
+</body>
+</html>

@@ -3,15 +3,20 @@ package application;
 import transport.Voyage;
 import catalogue.ModeleSysteme;
 
-public class AjouterVoyage {
+public class AjouterVoyage implements Commande {
 	private Voyage voyage;
-	public ModeleSysteme modele;
+	private ModeleSysteme modele;
+
+	public AjouterVoyage(ModeleSysteme modele, Voyage voyage) {
+		this.modele = modele;
+		this.voyage = voyage;
+	}
 
 	public void executer() {
-		throw new UnsupportedOperationException();
+		modele.ajouterVoyage(voyage);
 	}
 
 	public void annuler() {
-		throw new UnsupportedOperationException();
+		modele.retirerVoyage(voyage.getNumero());
 	}
 }

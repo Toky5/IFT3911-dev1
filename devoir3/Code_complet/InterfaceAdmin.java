@@ -2,16 +2,29 @@ package presentation;
 
 import application.IServiceAdmin;
 import catalogue.ModeleSysteme;
+import catalogue.Observateur;
+import transport.Voyage;
 
-public class InterfaceAdmin {
+/** Observateur concret : affiche tous les voyages du modele. */
+public class InterfaceAdmin implements Observateur {
 	private IServiceAdmin service;
 	private ModeleSysteme modele;
 
+	public InterfaceAdmin(IServiceAdmin service, ModeleSysteme modele) {
+		this.service = service;
+		this.modele = modele;
+		modele.attacher(this);
+	}
+
 	public void mettreAJour() {
-		throw new UnsupportedOperationException();
+		// variante pull : on relit l'etat du modele
+		rafraichir();
 	}
 
 	private void rafraichir() {
-		throw new UnsupportedOperationException();
+		System.out.println("[Admin] " + modele.getVoyages().size() + " voyage(s) :");
+		for (Voyage v : modele.getVoyages()) {
+			System.out.println("[Admin]   " + v.getNumero());
+		}
 	}
 }

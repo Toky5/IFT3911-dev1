@@ -1,20 +1,30 @@
 package catalogue;
 
 import java.util.Vector;
-import catalogue.Observateur;
 
+/**
+ * Patron Observateur : sujet abstrait.
+ * Garde la liste des observateurs et les previent quand son etat change.
+ */
 public abstract class Sujet {
-	public Vector<Observateur> observateurs = new Vector<Observateur>();
+	private Vector<Observateur> observateurs = new Vector<Observateur>();
 
 	public void attacher(Observateur o) {
-		throw new UnsupportedOperationException();
+		if (o != null && !observateurs.contains(o)) {
+			observateurs.add(o);
+		}
 	}
 
 	public void detacher(Observateur o) {
-		throw new UnsupportedOperationException();
+		observateurs.remove(o);
 	}
 
+	/** Appelee par le sujet concret a la fin de chaque changement d'etat. */
 	protected void notifier() {
-		throw new UnsupportedOperationException();
+		// copie : un observateur peut se detacher pendant la notification
+		Vector<Observateur> copie = new Vector<Observateur>(observateurs);
+		for (Observateur o : copie) {
+			o.mettreAJour();
+		}
 	}
 }

@@ -405,14 +405,77 @@ Code/
     d'objets compatibles.
 </p>
 
-<div class="todo">
-    À compléter par le membre responsable :
-    modifications apportées dans le DM3,
-    variante retenue, diagramme de classes,
-    diagramme de séquence ou de collaboration
-    et justification du patron.
-</div>
+<h4>Modifications et variante retenue</h4>
 
+<p>
+    Nous avons complété la Fabrique abstraite représentée par
+    l'interface <code>FabriqueTransport</code>. Elle définit quatre
+    opérations <code>creerCompagnie</code>, <code>creerVehicule</code>,
+    <code>creerVoyage</code> et <code>creerTerminal</code>.
+    Les trois fabriques concrètes implémentent ces opérations.
+</p>
+
+<ul>
+    <li>
+        <code>FabriqueAerienne</code> crée des objets
+        <code>CompagnieAerienne</code>, <code>Avion</code>,
+        <code>Vol</code> et <code>Aeroport</code>.
+    </li>
+    <li>
+        <code>FabriqueFerroviaire</code> crée des objets
+        <code>CompagnieFerroviaire</code>, <code>Train</code>,
+        <code>TrajetFerroviaire</code> et <code>Gare</code>.
+    </li>
+    <li>
+        <code>FabriqueNavale</code> crée des objets
+        <code>CompagnieCroisiere</code>, <code>Paquebot</code>,
+        <code>Croisiere</code> et <code>Port</code>.
+    </li>
+</ul>
+
+<p>
+    Les signatures retournent les abstractions communes
+    <code>Compagnie</code>, <code>Vehicule</code>,
+    <code>Voyage</code> et <code>Terminal</code>.
+    Les fabriques vérifient la compatibilité du type de compagnie
+    ou de véhicule reçu afin de refuser le mélange des familles.
+</p>
+
+<h4>Scénario illustré</h4>
+
+<p>
+    Le diagramme de séquence présente un appel du lanceur à
+    <code>creerVoyage</code> sur la fabrique aérienne.
+    Celle ci construit un <code>Vol</code> à partir d'un avion
+    existant, d'un numéro et des dates de départ et d'arrivée,
+    puis le retourne comme un <code>Voyage</code>.
+</p>
+
+<h4>Justification</h4>
+
+<p>
+    La création des objets est centralisée dans les fabriques.
+    Le code client peut utiliser le contrat
+    <code>FabriqueTransport</code> sans reproduire les appels aux
+    constructeurs de chaque famille. Ajouter un mode de transport
+    nécessite une nouvelle fabrique et ses produits.
+    En revanche, ajouter une nouvelle catégorie de produit impose
+    de faire évoluer linterface et toutes les fabriques concrètes.
+</p>
+
+<figure>
+    <img class="diagram"
+        src="Design/images/Patron Fabrique.svg"
+         alt="Diagramme de classes du patron Fabrique">
+    <figcaption>Patron Fabrique — diagramme de classes.</figcaption>
+</figure>
+
+<figure>
+    <img class="diagram"
+        src="Design/images/DS-Patron fabrique.svg"
+        alt="Diagramme de séquence du patron Fabrique">
+    <figcaption>Patron Fabrique — création d'un vol.</figcaption>
+</figure>
 
 <!-- ===================================== -->
 <!-- 1.2 SINGLETON                         -->
@@ -431,12 +494,49 @@ Code/
     à leur instance.
 </p>
 
-<div class="todo">
-    À compléter par le membre responsable :
-    variante du Singleton, mécanisme d'instanciation,
-    diagramme de classes et justification.
-</div>
+<h4>Variante et implémentation</h4>
 
+<p>
+    Nous utilisons un Singleton a initialisation immédiate.
+    Chaque fabrique concrète possède un attribut
+    <code>private static final instance</code>, initialisé par
+    son propre constructeur. Ce constructeur est privé et
+    la méthode publique statique <code>getInstance()</code>
+    retourne l'instance conservée.
+</p>
+
+<p>
+    Il existe une instance distincte pour chaque fabrique :
+    aérienne, ferroviaire et navale. Les appels successifs à
+    <code>getInstance()</code> sur une meme classe retournent
+    la même référence. L'initialisation statique Java assure
+    la création de cette instance lors de l'initialisation
+    de la classe
+</p>
+
+<h4>Justification</h4>
+
+<p>
+    Les fabriques ne conservent pas d'état propre à un client.
+    Une instance partagée suffit donc pour leurs opérations
+    de création. Cette solution évite les instanciations répétées
+    et offre un point d'accès commun.
+</p>
+
+<p>
+    Le Singleton introduit toutefois un accès global et rend
+    le remplacement de l'instance moins flexible dans les tests.
+    Les clients peuvent limiter leur dépendance aux classes
+    concrètes en conservant la fabrique obtenue dans une variable
+    de type <code>FabriqueTransport</code>.
+</p>
+
+<figure>
+    <img class="diagram"
+        src="Design/images/Patron Singleton.svg"
+        alt="Diagramme de classes du patron Singleton">
+    <figcaption>Patron Singleton — les trois fabriques.</figcaption>
+</figure>
 
 <!-- ===================================== -->
 <!-- 1.3 STRATÉGIE                         -->
@@ -470,13 +570,82 @@ Code/
     l'algorithme général de réservation.
 </p>
 
-<div class="todo">
-    À compléter par le membre responsable :
-    modifications du DM3, variante retenue,
-    diagramme de classes, diagramme de séquence
-    et justification.
-</div>
+<h4>Modifications et variante retenue</h4>
 
+<p>
+    Nous utilison la variante par composition :
+    <code>Voyage</code> conserve une référence de type
+    <code>IStrategieAttribution</code> et délègue la sélection
+    à <code>choisir(libres, p)</code>.
+    La méthode <code>setStrategie</code> permet de remplacer
+    la politique à l'exécution et refuse une stratégie nulle.
+</p>
+
+<ul>
+    <li>
+        <code>AttributionPremiereLibre</code> retourne la première
+        unité de la liste, indépendamment de la priorité.
+        Elle constitue la stratégie par défaut.
+    </li>
+    <li>
+        <code>AttributionParPriorite</code> recherche un siège
+        correspondant à la préférence fenêtre ou allée.
+        Sans préférence, ou sans siège correspondant, elle
+        retourne la première unité disponible.
+    </li>
+</ul>
+
+<p>
+    Les deux stratégies signalent l'absence d'unité disponible
+    par une exception et ne modifient pas la liste reçue.
+    La préférence fenêtre ou allée concerne les sièges ;
+    pour une liste de cabines, la première unité est sélectionnée.
+</p>
+
+<h4>Déroulement de la reservation</h4>
+
+<p>
+    <code>Voyage.reserver</code> construit la liste des unités
+    disponibles dans la section demandée, consulte la stratégie,
+    puis crée et conserve une <code>Reservation</code>.
+    Les réservations actives sont prises en compte séparément
+    pour chaque voyage : réserver un siège sur un vol ne le
+    bloque pas sur un autre vol utilisant le même avion.
+    Une réservation en attente cesse de bloquer l'unité
+    après 24 heures.
+</p>
+
+<p>
+    Le diagramme de séquence illustre le scénario de succès :
+    le contrôleur appelle <code>reserver</code>, le voyage
+    appelle <code>choisir</code> sur la stratégie, récupère
+    l'unité choisie et retourne la réservation au contrôleur
+</p>
+
+<h4>Justification</h4>
+
+<p>
+    Le choix de l'unité est séparé du suivi des disponibilités
+    et de la création des réservations. Une nouvelle politique
+    peut implémenter <code>IStrategieAttribution</code> sans
+    modifier l'algorithme général de réservation.
+    Le remplacement de stratégie est ainsi possible sans
+    multiplier les sous-classes de voyage.
+</p>
+
+<figure>
+    <img class="diagram"
+        src="Design/images/Patron Strategie.svg"
+        alt="Diagramme de classes du patron Stratégie">
+    <figcaption>Patron Stratégie — politiques d'attribution.</figcaption>
+</figure>
+
+<figure>
+    <img class="diagram"
+        src="Design/images/DS - Patron Strategie.svg"
+        alt="Diagramme de séquence du patron Stratégie">
+    <figcaption>Patron Stratégie — sélection d'une unité disponible.</figcaption>
+</figure>
 
 <!-- ===================================== -->
 <!-- 1.4 OBSERVATEUR                       -->
@@ -1609,13 +1778,61 @@ protected final String formater(
     réutilisées comme des résultats du DM3.
 </p>
 
-<div class="todo">
-    Compléter collectivement cette discussion
-    avec les justifications relatives aux
-    patrons Fabrique, Singleton et Stratégie,
-    ainsi que les éventuelles mesures réalisées
-    sur le design final.
-</div>
+<h3>4.6 Apport des patrons Fabrique, Singleton et Stratégie</h3>
+
+<p>
+    La Fabrique abstraite regroupe les responsabilités de création
+    propres à chaque mode de transport. Les client manipulent
+    les interfaces et classes communes plutôt que de reproduire
+    les appels aux constructeurs concrets. Les controles de types
+    dans les fabriques empêchent notamment d'associer une compagnie
+    ferroviaire a un avion.
+</p>
+
+<p>
+    Cette organisation favorise la cohésion des fabriques et limite
+    la dispersion des dépendances envers les produits concrets.
+    Elle facilite l'ajout d'une nouvelle famille de transport.
+    L'ajout d'une nouvelle catégorie de produit reste toutefois
+    plus coûteux car il touche le contrat commun et ses trois
+    implémentations.
+</p>
+
+<p>
+    Le Singleton convient aux fabriques actuelles, qui ne possèdent
+    pas d'état propre à chaque client. Il centralise leur accès,
+    mais introduit une dépendance globale et réduit la facilité
+    de substitution lors des tests. Son utilisation est donc
+    limitée aux fabriques concrètes.
+</p>
+
+<p>
+    Le patron Stratégie sépare la sélection d'une unité de la gestion
+    des réservations. Les stratégies ne connaissent ni le registre
+    des réservations ni le paiement. Voyage demeure responsable
+    du calcul des disponibilités, de l'appel à la stratégie et
+    de la création de la réservation. Cette séparation augmente
+    la cohésion et permet de tester les politiques indépendamment.
+</p>
+
+<p>
+    Les disponibilités sont calculées par voyage, ce qui évite
+    qu'une réservation bloque un siège pour tous les voyages
+    d'un même véhicule. Les listes exposées par les sections
+    et les véhicules sont non modifiables ; les ajouts passent
+    par des méthodes contrôlant les doublons.
+</p>
+
+<p>
+    Une limite demeure dans l'implémentation : Voyage instancie
+    directement AttributionPremiereLibre comme stratégie par défaut.
+    Cela crée une dépendance du paquet transport vers attribution,
+    lequel dépend déjà de transport. Une évolution possible serait
+    de fournir la stratégie depuis la configuration pour supprimer
+    cette dépendance concrète. Les gains présentés ici sont
+    qualitatifs, aucune nouvelle mesure numérique de couplage
+    ou de cohésion n'est revendiquée.
+</p>
 
 
 <!-- ===================================== -->
@@ -1854,11 +2071,48 @@ $LASTEXITCODE
     le modèle Visual Paradigm.
 </p>
 
-<div class="todo">
-    Compléter cette section avec les résultats
-    des tests fonctionnels effectués sur
-    la version finale du système.
-</div>
+<h4>Validation des patrons Fabrique, Singleton et Stratégie</h4>
+
+<p>
+    L'ensemble des sources de Code_complet a été compilé avec
+    javac sans erreur. Le programme configuration.Lanceur a
+    ensuite été exécuté avec succès.
+</p>
+
+<p>
+    Au démarrage, creerDonneesInitiales crée trois vols,
+    trois trajets ferroviaires et trois croisières.
+    Chaque véhicule dispose d'une section contenant trois
+    unités réservables.
+</p>
+
+<ul>
+    <li>Création des neuf voyages par les fabriques concrètes.</li>
+    <li>Identité des instances retournées par les trois Singletons.</li>
+    <li>Choix d'un siège côté fenêtre ou côté allée.</li>
+    <li>Remplacement de la stratégie par la première unité libre.</li>
+    <li>Refus d'une réservation supplémentaire lorsque le vol est complet.</li>
+    <li>Indépendance des disponibilités entre deux voyages.</li>
+    <li>Réservation d'une unité dans un train et une croisière.</li>
+</ul>
+
+<pre>Demonstration terminee avec succes.</pre>
+
+<p>
+    Des tests complementaires exécutés sur une copie temporaire
+    ont vérifié les types créés, les paramètres des constructeurs,
+    le refus des familles incompatibles, les dates incohérentes
+    et l'expiration d'une réservation en attente après 24 heures.
+    Ces tests complémentaires ne sont pas inclus dans le lanceur.
+</p>
+
+<p>
+    Cette démonstration valide les scénarios indiqués, et non
+    l'application complète. Les itinéraires détaillés, la recherche,
+    le calcul des prix, le paiement et la confirmation des
+    réservations restent à compléter ou à valider dans la
+    version finale intégrée.
+</p>
 
 <p class="fichier">
     Sources Java :

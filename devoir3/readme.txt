@@ -3,11 +3,11 @@ IFT3911 - Devoir 3
 PROJET VISUAL PARADIGM
 Design/projet.vpp
 
-RAPPORT DE TRAVAIL
-rapport.html
+RAPPORT
+rapport.htm
 
 SOURCES JAVA
-Code_complet/
+Code/
 
 PREREQUIS
 Un JDK fournissant les commandes javac et java.
@@ -16,9 +16,17 @@ Compilation et execution validees avec le JDK 25.
 COMPILATION ET EXECUTION
 Ouvrir PowerShell dans le dossier devoir3, puis executer :
 
+TESTS OBSERVATEUR ET COMMANDE
+Apres compilation, dans la meme session PowerShell :
+
+java -cp $buildDM3 test.TestAdministration
+
+Resultat attendu :
+Tous les tests ont reussi.
+
 $buildDM3 = Join-Path $env:TEMP ("IFT3911-build-" + [guid]::NewGuid())
 New-Item -ItemType Directory -Path $buildDM3 | Out-Null
-$sourcesDM3 = @(Get-ChildItem ".\Code_complet" -Recurse -Filter "*.java" | ForEach-Object { $_.FullName })
+$sourcesDM3 = @(Get-ChildItem ".\Code" -Recurse -Filter "*.java" | ForEach-Object { $_.FullName })
 javac -encoding UTF-8 -d $buildDM3 $sourcesDM3
 if ($LASTEXITCODE -eq 0) {
     java -cp $buildDM3 configuration.Lanceur

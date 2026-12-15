@@ -266,14 +266,6 @@ Code/
     </a>
 </p>
 
-<div class="todo">
-    Avant la remise, réunir les sources Java dans
-    le dossier Code, compléter le fichier readme.txt
-    et vérifier les fichiers et les liens du rapport.
-    La version de travail compilée se trouve
-    actuellement dans Code_complet.
-</div>
-
 
 <!-- ===================================== -->
 <!-- HYPOTHÈSES GÉNÉRALES                  -->
@@ -2264,7 +2256,7 @@ protected final String formater(
 </p>
 
 <pre>
-$sources = Get-ChildItem .\devoir3\Code_complet -Recurse -Filter *.java |
+$sources = Get-ChildItem .\devoir3\Code -Recurse -Filter *.java |
     ForEach-Object { $_.FullName }
 
 javac -encoding UTF-8 -d .\devoir3\classes $sources
@@ -2388,7 +2380,7 @@ java -cp classes test.TestAdministration
 <h4>Validation des patrons Fabrique, Singleton et Stratégie</h4>
 
 <p>
-    L'ensemble des sources de Code_complet a été compilé avec
+    L'ensemble des sources de Code a été compilé avec
     javac sans erreur. Le programme configuration.Lanceur a
     ensuite été exécuté avec succès.
 </p>

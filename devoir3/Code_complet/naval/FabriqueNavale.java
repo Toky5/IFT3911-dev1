@@ -8,6 +8,15 @@ import transport.FabriqueTransport;
 
 public class FabriqueNavale implements FabriqueTransport {
 
+	private static final FabriqueNavale instance = new FabriqueNavale();
+
+	private FabriqueNavale() {
+	}
+
+	public static FabriqueNavale getInstance() {
+		return instance;
+	}
+
 	public Voyage creerVoyage(Vehicule v, String numero, String depart, String arrivee) {
 		throw new UnsupportedOperationException();
 	}
